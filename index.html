@@ -120,7 +120,8 @@
   .capture-slider{margin:18px 0 22px;}
   .capture-slider input[type=range]{width:100%;accent-color:var(--blue);}
   .capture-labels{display:flex;justify-content:space-between;font-size:11.5px;color:var(--sub);margin-top:6px;}
-  .roi-compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0;}
+  .roi-compare{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0;}
+  @media(max-width:760px){.roi-compare{grid-template-columns:1fr;}}
   .roi-card{border-radius:16px;padding:20px;}
   .roi-card.gen{background:var(--green-bg);}
   .roi-card.inv{background:var(--card);}
@@ -149,12 +150,64 @@
   table.print-table td{padding:10px 4px;border-bottom:1px solid var(--line);}
   table.print-table td:last-child,table.print-table th:last-child{text-align:right;}
   .fx-pill{display:inline-block;font-size:11px;color:var(--sub);background:var(--card);border-radius:7px;padding:3px 8px;margin-left:6px;}
+  .roi-card.day{background:#FFF6EC;}
+  .roi-card.day .amt{color:#B45309;}
+
+  /* campo livre (problema do lead) */
+  .check-item.custom{border:1.5px dashed #FFB36B;background:#FFFAF4;cursor:text;}
+  .check-item.custom:hover{background:#FFF6EC;border-color:var(--orange);}
+  .check-item.custom.checked{border-style:solid;border-color:var(--orange);background:#FFF1E2;}
+  .check-item.custom .num-badge{background:#FFE7CC;color:#B45309;font-size:14px;}
+  .check-item.custom.checked .num-badge{background:var(--orange);color:#fff;}
+  .custom-input{width:100%;margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:'DM Sans',sans-serif;font-size:13.5px;color:var(--ink);resize:vertical;min-height:66px;background:#fff;outline:none;}
+  .custom-input:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,134,36,.15);}
+  .custom-warn{display:none;margin-top:6px;font-size:12px;color:#B45309;font-weight:600;}
+  .custom-warn.show{display:block;}
+
+  /* gráfico valor gerado x investimento */
+  .vs-chart{background:linear-gradient(180deg,#fff,#F4F8FF);border:1px solid var(--line);border-radius:20px;padding:22px 26px 16px;margin:18px 0;position:relative;box-shadow:var(--shadow-sm);}
+  .vs-title{font-size:12px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px;}
+  .vs-plot{height:300px;display:flex;align-items:flex-end;justify-content:center;gap:clamp(28px,9vw,100px);position:relative;}
+  .vs-plot::before{content:'';position:absolute;left:0;right:0;bottom:34px;height:2px;background:var(--line);}
+  .vs-col{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;}
+  .vs-val{font-family:'Sora',sans-serif;font-weight:800;white-space:nowrap;margin-bottom:8px;line-height:1.1;}
+  .vs-col.gen .vs-val{font-size:clamp(20px,4.6vw,30px);color:#0B7A4E;}
+  .vs-col.inv .vs-val{font-size:clamp(13px,2.4vw,16px);color:#C2570C;}
+  .vs-bar{border-radius:14px 14px 0 0;transition:height .95s cubic-bezier(.2,.8,.2,1);}
+  .vs-col.gen .vs-bar{width:clamp(120px,30vw,270px);background:linear-gradient(180deg,#18C985 0%,#0F9D64 48%,#0A6B45 100%);box-shadow:0 14px 34px rgba(15,157,100,.38), inset 0 2px 0 rgba(255,255,255,.4);}
+  .vs-col.inv .vs-bar{width:clamp(52px,10vw,90px);background:linear-gradient(180deg,#FFA24D,#FF8624);box-shadow:0 4px 10px rgba(255,134,36,.25);}
+  .vs-lbl{height:34px;display:flex;align-items:center;font-size:12.5px;font-weight:700;color:var(--ink);text-align:center;}
+  .vs-badge{position:absolute;top:16px;right:22px;background:linear-gradient(120deg,var(--orange),#E56A00);color:#fff;font-family:'Sora',sans-serif;font-weight:800;font-size:15px;padding:9px 16px;border-radius:999px;box-shadow:0 6px 16px rgba(229,106,0,.35);z-index:2;}
+  .vs-note{font-size:11px;color:var(--sub);margin-top:6px;text-align:center;}
+  @media(max-width:560px){.vs-badge{position:static;display:inline-block;margin-bottom:10px;}}
+
+  /* folha A4 (preview = o que imprime) */
+  .paper-wrap{overflow-x:auto;padding:4px 0 20px;}
+  .sheet{width:210mm;height:297mm;margin:0 auto;background:#fff;box-shadow:var(--shadow-md);border:1px solid var(--line);padding:10mm;overflow:hidden;position:relative;}
+  .sheet-inner{height:277mm;overflow:hidden;}
+  .sheet .brand{font-family:'Sora',sans-serif;font-weight:800;font-size:20px;color:var(--blue);margin-bottom:2px;}
+  .sheet .doc-title{font-size:13px;color:var(--sub);margin-bottom:14px;}
+  .sheet table.print-table{font-size:11.5px;margin-bottom:12px;}
+  .sheet table.print-table th{padding:5px 4px;}
+  .sheet table.print-table td{padding:5px 4px;}
+  .sheet .summary-card{padding:12px 16px;}
+  .sheet .summary-row{padding:4px 0;font-size:12.5px;}
+  .sheet .summary-row.total{padding-top:8px;font-size:14px;}
+  .sheet .yearly-grid{grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px;}
+  .sheet .yearly-box{padding:12px 8px;}
+  .sheet .yearly-box .amt{font-size:16px;}
+  .sheet .yearly-box .amt.day{color:#B45309;}
+
+  @page{size:A4;margin:0;}
   @media print{
-    body{background:#fff;padding:0;}
-    .stepper,.print-btn,.header,.currency-bar{display:none;}
+    html,body{background:#fff !important;padding:0 !important;margin:0 !important;}
+    body *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .wrap{max-width:none;margin:0;}
+    .header,.currency-bar,.stepper,.no-print{display:none !important;}
     .panel{display:none !important;}
-    #panel-7{display:block !important;}
-    .card{border:none;box-shadow:none;}
+    #panel-7{display:block !important;animation:none !important;}
+    .paper-wrap{padding:0;overflow:visible;}
+    .sheet{box-shadow:none;border:none;margin:0;width:210mm;height:296mm;break-after:avoid;page-break-after:avoid;}
   }
 </style>
 </head>
@@ -396,6 +449,7 @@
           <div class="summary-row"><span id="s-impl-label"></span><b id="s-impl-brl">R$ 0,00</b></div>
           <div class="summary-row total"><span id="s-total-label"></span><b id="s-total-brl">R$ 0,00</b></div>
           <div class="summary-row total" style="border-top:2px dashed var(--line);"><span id="s-totalcur-label"></span><span class="fx-pill" id="s-fx-pill"></span><b id="s-total-cur">US$ 0,00</b></div>
+          <div class="summary-row"><span id="s-day-label"></span><b id="s-day-cur" style="color:#C2570C;">US$ 0,00</b></div>
         </div>
       </div>
     </div>
@@ -431,6 +485,21 @@
           <div class="amt" id="cb-invest">$ 0,00</div>
           <div class="sub" id="t6-invest-sub" style="margin-top:4px;"></div>
         </div>
+        <div class="roi-card day">
+          <div class="lbl" id="t6-day-label"></div>
+          <div class="amt" id="cb-day">$ 0,00</div>
+          <div class="sub" id="t6-day-sub" style="margin-top:4px;"></div>
+        </div>
+      </div>
+
+      <div class="vs-chart">
+        <div class="vs-title" id="t6-chart-title"></div>
+        <div class="vs-badge" id="vs-badge">0×</div>
+        <div class="vs-plot" id="vs-plot">
+          <div class="vs-col gen"><div class="vs-val" id="vs-val-gen">$ 0</div><div class="vs-bar" id="vs-bar-gen" style="height:8px;"></div><div class="vs-lbl" id="vs-lbl-gen"></div></div>
+          <div class="vs-col inv"><div class="vs-val" id="vs-val-inv">$ 0</div><div class="vs-bar" id="vs-bar-inv" style="height:8px;"></div><div class="vs-lbl" id="vs-lbl-inv"></div></div>
+        </div>
+        <div class="vs-note" id="vs-note"></div>
       </div>
 
       <div class="multiplier">
@@ -454,35 +523,43 @@
 
   <!-- ============ TAB 7 ============ -->
   <div class="panel" id="panel-7">
-    <div class="card">
+    <div class="card no-print">
       <h2 id="t7-title"></h2>
       <div class="sub" id="t7-sub"></div>
-      <button class="print-btn" onclick="window.print()" id="t7-printbtn"></button>
+      <button class="print-btn" onclick="printOnePage()" id="t7-printbtn"></button>
     </div>
 
-    <div class="print-doc" id="print-content">
-      <div class="brand">Field Control</div>
-      <div class="doc-title" id="t7-doctitle"></div>
+    <div class="paper-wrap">
+      <div class="sheet" id="print-content">
+        <div class="sheet-inner">
+          <div id="sheet-content">
+            <div class="brand">Field Control</div>
+            <div class="doc-title" id="t7-doctitle"></div>
 
-      <table class="print-table">
-        <thead><tr><th id="t7-th-item"></th><th id="t7-th-qty"></th><th id="t7-th-val"></th></tr></thead>
-        <tbody id="print-items"></tbody>
-      </table>
+            <table class="print-table">
+              <thead><tr><th id="t7-th-item"></th><th id="t7-th-qty"></th><th id="t7-th-val"></th></tr></thead>
+              <tbody id="print-items"></tbody>
+            </table>
 
-      <div class="summary-card" style="margin-bottom:20px;">
-        <div class="summary-row"><span id="pr-subtotal-label"></span><b id="pr-subtotal-brl">R$ 0,00</b></div>
-        <div class="summary-row"><span id="pr-term-label"></span><b id="pr-term-brl">R$ 0,00</b></div>
-        <div class="summary-row total"><span id="pr-totalcur-label"></span><b id="pr-total-cur">US$ 0,00</b></div>
-        <div class="sub" style="margin-top:8px;" id="pr-fx-note"></div>
+            <div class="summary-card" style="margin-bottom:14px;">
+              <div class="summary-row"><span id="pr-subtotal-label"></span><b id="pr-subtotal-brl">R$ 0,00</b></div>
+              <div class="summary-row"><span id="pr-term-label"></span><b id="pr-term-brl">R$ 0,00</b></div>
+              <div class="summary-row total"><span id="pr-totalcur-label"></span><b id="pr-total-cur">US$ 0,00</b></div>
+              <div class="summary-row"><span id="pr-day-label"></span><b id="pr-day-cur" style="color:#B45309;">US$ 0,00</b></div>
+              <div class="sub" style="margin-top:6px;margin-bottom:0;" id="pr-fx-note"></div>
+            </div>
+
+            <h3 style="font-size:14px;margin-bottom:8px;" id="t7-representa-title"></h3>
+            <div class="yearly-grid" style="margin-bottom:12px;">
+              <div class="yearly-box"><div class="amt" id="pr-gerado">$ 0</div><div class="lbl" id="pr-gerado-label"></div></div>
+              <div class="yearly-box"><div class="amt" id="pr-invest">$ 0</div><div class="lbl" id="pr-invest-label"></div></div>
+              <div class="yearly-box"><div class="amt day" id="pr-day-box">$ 0</div><div class="lbl" id="pr-day-box-label"></div></div>
+            </div>
+            <div class="sub" id="pr-diff"></div>
+            <div class="sub" style="margin-top:6px;font-weight:600;color:var(--ink);" id="pr-mult"></div>
+          </div>
+        </div>
       </div>
-
-      <h3 style="font-size:14px;margin-bottom:10px;" id="t7-representa-title"></h3>
-      <div class="yearly-grid" style="margin-bottom:16px;">
-        <div class="yearly-box"><div class="amt" id="pr-gerado">$ 0</div><div class="lbl" id="pr-gerado-label"></div></div>
-        <div class="yearly-box"><div class="amt" id="pr-invest">$ 0</div><div class="lbl" id="pr-invest-label"></div></div>
-      </div>
-      <div class="sub" id="pr-diff"></div>
-      <div class="sub" style="margin-top:6px;font-weight:600;color:var(--ink);" id="pr-mult"></div>
     </div>
   </div>
 
@@ -588,12 +665,22 @@ const I18N = {
       anoGeradoLabel:"Valor gerado no ano", anoInvestLabel:"Investimento no ano",
       closetip:"Como fechar: mostre a diferença de tamanho entre as barras — o valor gerado supera muitas vezes o investimento. Esse é o ROI que justifica o \"sim\".",
       emptyProblems:"Selecione os problemas na aba 1 para exibi-los aqui.", emptySituations:"Marque itens nos checklists das abas 2, 3 e 4 para exibi-los aqui."},
-    t7:{title:"Imprimir / Salvar PDF", sub:"Sugestão: na caixa de impressão, escolha \"Salvar como PDF\" para enviar ao cliente.", printbtn:"Imprimir / Salvar PDF",
+    t7:{title:"Imprimir / Salvar PDF", sub:"Sugestão: na caixa de impressão, escolha \"Salvar como PDF\" para enviar ao cliente. O documento sai sempre em 1 página (A4).", printbtn:"Imprimir / Salvar PDF",
       doctitle:"Proposta comercial internacional", thItem:"Item", thQty:"Qtd.", thVal:"Valor / mês",
       subtotalLabel:"Subtotal mensal (R$)", termLabel:"Total do período", totalCurLabel:"Investimento total — moeda do cliente",
       fxNoteTemplate:"Taxa de câmbio: 1 {code} = R$ {rate}", fxNoteBase:"Proposta na moeda base (BRL)",
       representaTitle:"O que isso representa em valor", geradoLabel:"Valor gerado / mês", investLabel:"Investimento / mês",
-      diffTemplate:"A cada mês, {diff} ficam a favor da sua operação — valor que hoje escapa sem o Field Control."}
+      diffTemplate:"A cada mês, {diff} ficam a favor da sua operação — valor que hoje escapa sem o Field Control."},
+    x:{
+      customTitle:"Outro problema — nas palavras do próprio lead",
+      customHint:"Espaço aberto: escreva a dor que o lead descreveu, do jeito dele. Conta como um dos 3 itens e aparece no custo-benefício (aba 6).",
+      customPlaceholder:"Ex.: Perco muito tempo ligando para cada técnico só para saber onde ele está…",
+      customFull:"Máximo de 3 atingido — desmarque um item acima e este entra automaticamente.",
+      leadTag:"Nas palavras do lead:",
+      perDayLabel:"Investimento / dia útil", perDaySub:"{n} dias úteis por mês (aba 2)", perDayRow:"Investimento por dia útil ({n} dias úteis)",
+      chartTitle:"Valor gerado × investimento — por mês", chartGen:"Valor gerado", chartInv:"Investimento", chartBadge:"{x}× o investimento",
+      chartNote:"Barras em escala proporcional — o investimento tem altura mínima apenas para continuar visível."
+    }
   },
   es: {
     eyebrow:"Playbook comercial · Internacional", title:"Panel de ROI",
@@ -652,12 +739,22 @@ const I18N = {
       anoGeradoLabel:"Valor generado en el año", anoInvestLabel:"Inversión en el año",
       closetip:"Cómo cerrar: muestre la diferencia de tamaño entre las barras — el valor generado supera muchas veces la inversión. Ese es el ROI que justifica el \"sí\".",
       emptyProblems:"Seleccione los problemas en la pestaña 1 para mostrarlos aquí.", emptySituations:"Marque ítems en los checklists de las pestañas 2, 3 y 4 para mostrarlos aquí."},
-    t7:{title:"Imprimir / Guardar PDF", sub:"Sugerencia: en el diálogo de impresión, elija \"Guardar como PDF\" para enviarlo al cliente.", printbtn:"Imprimir / Guardar PDF",
+    t7:{title:"Imprimir / Guardar PDF", sub:"Sugerencia: en el diálogo de impresión, elija \"Guardar como PDF\" para enviarlo al cliente. El documento sale siempre en 1 página (A4).", printbtn:"Imprimir / Guardar PDF",
       doctitle:"Propuesta comercial internacional", thItem:"Ítem", thQty:"Cant.", thVal:"Valor / mes",
       subtotalLabel:"Subtotal mensual (R$)", termLabel:"Total del período", totalCurLabel:"Inversión total — moneda del cliente",
       fxNoteTemplate:"Tipo de cambio: 1 {code} = R$ {rate}", fxNoteBase:"Propuesta en moneda base (BRL)",
       representaTitle:"Lo que esto representa en valor", geradoLabel:"Valor generado / mes", investLabel:"Inversión / mes",
-      diffTemplate:"Cada mes, {diff} quedan a favor de su operación — valor que hoy se escapa sin Field Control."}
+      diffTemplate:"Cada mes, {diff} quedan a favor de su operación — valor que hoy se escapa sin Field Control."},
+    x:{
+      customTitle:"Otro problema — en las palabras del propio lead",
+      customHint:"Espacio abierto: escriba el dolor que el lead describió, a su manera. Cuenta como uno de los 3 ítems y aparece en el costo-beneficio (pestaña 6).",
+      customPlaceholder:"Ej.: Pierdo mucho tiempo llamando a cada técnico solo para saber dónde está…",
+      customFull:"Máximo de 3 alcanzado — desmarque un ítem de arriba y este entra automáticamente.",
+      leadTag:"En palabras del lead:",
+      perDayLabel:"Inversión / día hábil", perDaySub:"{n} días hábiles al mes (pestaña 2)", perDayRow:"Inversión por día hábil ({n} días hábiles)",
+      chartTitle:"Valor generado × inversión — por mes", chartGen:"Valor generado", chartInv:"Inversión", chartBadge:"{x}× la inversión",
+      chartNote:"Barras en escala proporcional — la inversión tiene una altura mínima solo para seguir visible."
+    }
   },
   en: {
     eyebrow:"Commercial Playbook · International", title:"ROI Dashboard",
@@ -716,12 +813,22 @@ const I18N = {
       anoGeradoLabel:"Value generated in the year", anoInvestLabel:"Investment in the year",
       closetip:"How to close: show the size difference between the bars — the value generated outweighs the investment many times over. That's the ROI that justifies the \"yes.\"",
       emptyProblems:"Select the problems in tab 1 to show them here.", emptySituations:"Check items in the checklists in tabs 2, 3 and 4 to show them here."},
-    t7:{title:"Print / Save PDF", sub:"Tip: in the print dialog, choose \"Save as PDF\" to send it to the customer.", printbtn:"Print / Save PDF",
+    t7:{title:"Print / Save PDF", sub:"Tip: in the print dialog, choose \"Save as PDF\" to send it to the customer. The document always comes out as a single page (A4).", printbtn:"Print / Save PDF",
       doctitle:"International commercial proposal", thItem:"Item", thQty:"Qty.", thVal:"Value / month",
       subtotalLabel:"Monthly subtotal (R$)", termLabel:"Period total", totalCurLabel:"Total investment — customer's currency",
       fxNoteTemplate:"Exchange rate: 1 {code} = R$ {rate}", fxNoteBase:"Proposal in base currency (BRL)",
       representaTitle:"What this means in value", geradoLabel:"Value generated / month", investLabel:"Investment / month",
-      diffTemplate:"Every month, {diff} stay in favor of your operation — value that currently slips away without Field Control."}
+      diffTemplate:"Every month, {diff} stay in favor of your operation — value that currently slips away without Field Control."},
+    x:{
+      customTitle:"Other problem — in the lead's own words",
+      customHint:"Open space: write the pain the lead described, in their own words. It counts as one of the 3 items and shows up in the cost-benefit (tab 6).",
+      customPlaceholder:"E.g.: I waste a lot of time calling each technician just to know where they are…",
+      customFull:"Maximum of 3 reached — uncheck an item above and this one is added automatically.",
+      leadTag:"In the lead's words:",
+      perDayLabel:"Investment / business day", perDaySub:"{n} business days per month (tab 2)", perDayRow:"Investment per business day ({n} business days)",
+      chartTitle:"Value generated × investment — per month", chartGen:"Value generated", chartInv:"Investment", chartBadge:"{x}× the investment",
+      chartNote:"Bars are drawn to proportional scale — the investment bar has a minimum height only so it stays visible."
+    }
   }
 };
 
@@ -802,6 +909,9 @@ let licQty = 1;
 let tempoManual = 3;
 let fracaoTanque = 1;
 let termMultiplier = 1;
+const CUSTOM_IDX = 10;
+let customProblem = '';
+let chartTarget = {g:8,i:8};
 
 const curSelect = document.getElementById('cur-select');
 function rebuildCurrencySelect(){
@@ -859,6 +969,8 @@ function goToTab(n){
   updateStepperState();
   document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
   document.getElementById('panel-'+n).classList.add('active');
+  if(n===6) growChart();
+  if(n===7) fitOnePage();
 }
 
 const p1List = document.getElementById('p1-list');
@@ -866,6 +978,36 @@ function updateP1Counter(){
   const c = document.getElementById('p1-counter');
   c.textContent = p1Selected.length+' / 3'+I18N[currentLang].counterSuffix;
   c.classList.toggle('maxed', p1Selected.length>=3);
+}
+function getDias(){
+  const d = parseFloat(document.getElementById('g-dias').value);
+  return d>0 ? d : 20;
+}
+function buildCustomProblem(){
+  const X = I18N[currentLang].x;
+  const el = document.createElement('div');
+  el.id = 'p1-custom';
+  el.className = 'check-item custom'+(p1Selected.includes(CUSTOM_IDX)?' checked':'');
+  el.innerHTML = `<span class="num-badge">+</span><div class="body"><div class="title">${X.customTitle}</div><div class="desc">${X.customHint}</div><textarea class="custom-input" id="p1-custom-input" rows="2"></textarea><div class="custom-warn" id="p1-custom-warn">${X.customFull}</div></div>`;
+  const ta = el.querySelector('textarea');
+  ta.placeholder = X.customPlaceholder;
+  ta.value = customProblem;
+  el.addEventListener('click',()=>ta.focus());
+  ta.addEventListener('input',()=>{ customProblem = ta.value; syncCustom(); });
+  p1List.appendChild(el);
+  syncCustom();
+}
+function syncCustom(){
+  const has = customProblem.trim() !== '';
+  const inc = p1Selected.includes(CUSTOM_IDX);
+  if(!has && inc) p1Selected = p1Selected.filter(x=>x!==CUSTOM_IDX);
+  else if(has && !inc && p1Selected.length<3) p1Selected.push(CUSTOM_IDX);
+  const el = document.getElementById('p1-custom');
+  if(el){
+    el.classList.toggle('checked', p1Selected.includes(CUSTOM_IDX));
+    document.getElementById('p1-custom-warn').classList.toggle('show', has && !p1Selected.includes(CUSTOM_IDX));
+  }
+  updateP1Counter(); renderCB();
 }
 function rebuildProblems(){
   p1List.innerHTML='';
@@ -888,11 +1030,11 @@ function rebuildProblems(){
       }
       if(cb.checked){ if(!p1Selected.includes(i)) p1Selected.push(i); el.classList.add('checked'); }
       else { p1Selected = p1Selected.filter(x=>x!==i); el.classList.remove('checked'); }
-      updateP1Counter(); renderCB();
+      syncCustom();
     });
     p1List.appendChild(el);
   });
-  updateP1Counter();
+  buildCustomProblem();
 }
 
 function rebuildSituations(){
@@ -1122,7 +1264,6 @@ function calcProposta(){
   window.waIdxGlobal = waIdx;
 
   renderCB();
-  renderPrint();
 }
 
 const captureSlider = document.getElementById('cb-captura');
@@ -1130,6 +1271,7 @@ captureSlider.addEventListener('input', renderCB);
 
 function renderCB(){
   const L = I18N[currentLang].t6;
+  const X = I18N[currentLang].x;
   const gestao = window.gestaoTotal||0;
   const atend = window.atendTotal||0;
   const comb = window.combTotal||0;
@@ -1146,6 +1288,14 @@ function renderCB(){
   const mult = invest>0 ? gerado/invest : 0;
   document.getElementById('cb-mult').textContent = mult.toFixed(1)+'×';
   document.getElementById('cb-mult-desc').textContent = tmpl(L.multDescTemplate,{sym:currentCurrency.symbol, val:fmtCur(mult)});
+
+  const dias = getDias();
+  const perDay = invest/dias;
+  document.getElementById('cb-day').textContent = fmtCur(perDay);
+  document.getElementById('t6-day-sub').textContent = tmpl(X.perDaySub,{n:+dias.toFixed(1)});
+  document.getElementById('s-day-label').textContent = tmpl(X.perDayRow,{n:+dias.toFixed(1)});
+  document.getElementById('s-day-cur').textContent = fmtCur(perDay);
+  updateChart(gerado, invest, mult);
 
   const maxVal = Math.max(gestao,atend,comb,1);
   document.getElementById('cb-val-g').textContent = fmtCur(gestao);
@@ -1165,7 +1315,15 @@ function renderCB(){
   } else {
     p1Selected.forEach(i=>{
       const d=document.createElement('div'); d.className='cb-item';
-      d.innerHTML=`<span class="dot"></span><span>${PROBLEMS[currentLang][i].t}</span>`;
+      const dot=document.createElement('span'); dot.className='dot';
+      const t=document.createElement('span');
+      if(i===CUSTOM_IDX){
+        dot.style.background='var(--orange)';
+        const tag=document.createElement('b'); tag.textContent=X.leadTag+' ';
+        const q=document.createElement('span'); q.textContent='\u201c'+customProblem.trim()+'\u201d';
+        t.appendChild(tag); t.appendChild(q);
+      } else { t.textContent = PROBLEMS[currentLang][i].t; }
+      d.appendChild(dot); d.appendChild(t);
       primaryEl.appendChild(d);
     });
   }
@@ -1185,10 +1343,11 @@ function renderCB(){
       secondaryEl.appendChild(d);
     });
   }
+  renderPrint();
 }
 
 function renderPrint(){
-  const L5 = I18N[currentLang].t5, L7 = I18N[currentLang].t7;
+  const L5 = I18N[currentLang].t5, L7 = I18N[currentLang].t7, X = I18N[currentLang].x;
   const names = MOD_NAMES[currentLang];
   const prefix = ROWPREFIX[currentLang];
   const itemsBody = document.getElementById('print-items');
@@ -1204,8 +1363,7 @@ function renderPrint(){
   });
   if(window.aiSelectedGlobal) rows.push([L5.iaPrefix+window.aiSelectedGlobal.name,1,window.aiSelectedGlobal.price]);
   if(window.waSelectedGlobal && window.waSelectedGlobal.price>0){
-    const waLabel = L5.waOptions[window.waIdxGlobal];
-    rows.push(['WhatsApp — '+waLabel,1,window.waSelectedGlobal.price]);
+    rows.push(['WhatsApp — '+L5.waOptions[window.waIdxGlobal],1,window.waSelectedGlobal.price]);
   }
   if(window.implOnGlobal) rows.push([L5.implName+' ('+L5.implOnceSuffix+')',1,899]);
   rows.forEach(([n,q,v])=>{
@@ -1214,23 +1372,77 @@ function renderPrint(){
     itemsBody.appendChild(tr);
   });
 
-  document.getElementById('pr-subtotal-brl').textContent = fmtBRL(window.propostaMonthlyBRL||0);
-  document.getElementById('pr-term-label').textContent = tmpl(L5.termPeriodTemplate,{term:L5.termLabels[termMultiplier]});
-  document.getElementById('pr-term-brl').textContent = fmtBRL((window.propostaTermBRL||0)+(window.propostaImplBRL||0));
-  document.getElementById('pr-total-cur').textContent = fmtCur(brlToCur(window.propostaGrandTotalBRL||0));
-  document.getElementById('pr-fx-note').textContent = currentCurrency.code==='BRL' ? L7.fxNoteBase : tmpl(L7.fxNoteTemplate,{code:currentCurrency.code, rate:currentCurrency.rate});
-
   const gestao = window.gestaoTotal||0, atend=window.atendTotal||0, comb=window.combTotal||0;
   const potencial = gestao+atend+comb;
   const capturaPct = parseFloat(captureSlider.value)||100;
   const gerado = potencial*capturaPct/100;
   const invest = window.propostaMonthlyInvestCur||0;
+  const dias = getDias();
+  const perDay = invest/dias;
+  const mult = invest>0 ? gerado/invest : 0;
+
+  document.getElementById('pr-subtotal-brl').textContent = fmtBRL(window.propostaMonthlyBRL||0);
+  document.getElementById('pr-term-label').textContent = tmpl(L5.termPeriodTemplate,{term:L5.termLabels[termMultiplier]});
+  document.getElementById('pr-term-brl').textContent = fmtBRL((window.propostaTermBRL||0)+(window.propostaImplBRL||0));
+  document.getElementById('pr-total-cur').textContent = fmtCur(brlToCur(window.propostaGrandTotalBRL||0));
+  document.getElementById('pr-day-label').textContent = tmpl(X.perDayRow,{n:+dias.toFixed(1)});
+  document.getElementById('pr-day-cur').textContent = fmtCur(perDay);
+  document.getElementById('pr-fx-note').textContent = currentCurrency.code==='BRL' ? L7.fxNoteBase : tmpl(L7.fxNoteTemplate,{code:currentCurrency.code, rate:currentCurrency.rate});
   document.getElementById('pr-gerado').textContent = fmtCur0(gerado);
   document.getElementById('pr-invest').textContent = fmtCur0(invest);
+  document.getElementById('pr-day-box').textContent = fmtCur(perDay);
   document.getElementById('pr-diff').textContent = tmpl(L7.diffTemplate,{diff:fmtCur(gerado-invest)});
-  const mult = invest>0 ? gerado/invest : 0;
   document.getElementById('pr-mult').textContent = tmpl(I18N[currentLang].t6.multDescTemplate,{sym:currentCurrency.symbol, val:fmtCur(mult)});
+  if(document.getElementById('panel-7').classList.contains('active')) fitOnePage();
 }
+
+/* ---- gráfico valor gerado x investimento ---- */
+const PLOT_H = 300, LBL_H = 34, VAL_H = 46;
+function updateChart(gerado, invest, mult){
+  const X = I18N[currentLang].x;
+  const maxBar = PLOT_H - LBL_H - VAL_H;
+  const max = Math.max(gerado, invest, 0.0001);
+  const hG = Math.max(8, gerado/max*maxBar);
+  const hI = Math.max(8, invest/max*maxBar);
+  chartTarget = {g:hG, i:hI};
+  document.getElementById('vs-bar-gen').style.height = hG+'px';
+  document.getElementById('vs-bar-inv').style.height = hI+'px';
+  document.getElementById('vs-val-gen').textContent = fmtCur(gerado);
+  document.getElementById('vs-val-inv').textContent = fmtCur(invest);
+  const badge = document.getElementById('vs-badge');
+  badge.style.display = (gerado>0 && invest>0) ? '' : 'none';
+  badge.textContent = tmpl(X.chartBadge,{x: mult>=10 ? Math.round(mult) : mult.toFixed(1)});
+}
+function growChart(){
+  const bg = document.getElementById('vs-bar-gen'), bi = document.getElementById('vs-bar-inv');
+  [bg,bi].forEach(b=>{ b.style.transition='none'; b.style.height='0px'; });
+  void bg.offsetHeight;
+  requestAnimationFrame(()=>{
+    [bg,bi].forEach(b=>{ b.style.transition=''; });
+    bg.style.height = chartTarget.g+'px';
+    bi.style.height = chartTarget.i+'px';
+  });
+}
+
+/* ---- documento A4: sempre em 1 página ---- */
+function fitOnePage(){
+  const c = document.getElementById('sheet-content');
+  const p7 = document.getElementById('panel-7');
+  const hidden = !p7.classList.contains('active');
+  if(hidden) p7.style.cssText = 'display:block;visibility:hidden;position:absolute;left:-99999px;top:0;width:900px;';
+  c.style.zoom = '1';
+  const avail = 277*96/25.4;
+  let z = 1;
+  for(let k=0;k<5;k++){
+    const h = c.getBoundingClientRect().height;
+    if(h <= avail) break;
+    z = Math.max(0.45, z*avail/h*0.985);
+    c.style.zoom = String(z);
+  }
+  if(hidden) p7.style.cssText = '';
+}
+function printOnePage(){ fitOnePage(); window.print(); }
+window.addEventListener('beforeprint', fitOnePage);
 
 function recalcAll(){
   calcGestao(); calcAtend(); calcComb(); calcProposta();
@@ -1349,6 +1561,12 @@ function applyLang(lang){
   document.getElementById('t7-representa-title').textContent = L.t7.representaTitle;
   document.getElementById('pr-gerado-label').textContent = L.t7.geradoLabel;
   document.getElementById('pr-invest-label').textContent = L.t7.investLabel;
+  document.getElementById('t6-day-label').textContent = L.x.perDayLabel;
+  document.getElementById('t6-chart-title').textContent = L.x.chartTitle;
+  document.getElementById('vs-lbl-gen').textContent = L.x.chartGen;
+  document.getElementById('vs-lbl-inv').textContent = L.x.chartInv;
+  document.getElementById('vs-note').textContent = L.x.chartNote;
+  document.getElementById('pr-day-box-label').textContent = L.x.perDayLabel;
 
   document.querySelectorAll('.lang-switch button').forEach(b=>b.classList.toggle('active', b.dataset.lang===lang));
 
