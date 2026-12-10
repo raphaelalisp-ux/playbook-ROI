@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Playbook Comercial · Internacional — Panel de ROI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#0055FF; --blue-dark:#003399; --orange:#FF8624;
+    --ink:#0B1220; --sub:#5B6472; --line:#E7EAF0; --card:#F7F9FC;
+    --green:#0F9D64; --green-bg:#E7F8F0; --red:#E53E3E; --red-bg:#FDECEC;
+    --shadow-sm:0 1px 2px rgba(11,18,32,0.04), 0 1px 1px rgba(11,18,32,0.03);
+    --shadow-md:0 8px 24px rgba(11,18,32,0.06), 0 2px 6px rgba(11,18,32,0.04);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'DM Sans',sans-serif;color:var(--ink);background:#EEF2F8;padding:28px 16px 90px;}
+  .wrap{max-width:960px;margin:0 auto;}
+  h1,h2,h3{font-family:'Sora',sans-serif;}
+  .header{background:linear-gradient(120deg,var(--blue) 0%,var(--blue-dark) 100%);border-radius:22px;padding:30px 34px;color:#fff;margin-bottom:16px;position:relative;overflow:hidden;}
+  .header::after{content:'';position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,0.07);}
+  .eyebrow{font-size:11.5px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:#BFD3FF;margin-bottom:8px;position:relative;}
+  .header h1{font-size:27px;font-weight:700;margin-bottom:6px;position:relative;}
+  .header p{font-size:13.5px;color:#D9E4FF;max-width:600px;line-height:1.55;position:relative;}
+  .lang-switch{position:absolute;top:24px;right:28px;display:flex;gap:4px;background:rgba(255,255,255,0.12);border-radius:10px;padding:4px;z-index:2;}
+  .lang-switch button{border:none;background:transparent;color:#D9E4FF;font-size:12px;font-weight:700;letter-spacing:.3px;padding:7px 12px;border-radius:7px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s;}
+  .lang-switch button.active{background:#fff;color:var(--blue-dark);}
+  @media(max-width:560px){.lang-switch{position:static;margin-top:14px;display:inline-flex;}}
+
+  .currency-bar{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-bottom:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:var(--shadow-sm);}
+  .currency-bar .grp{display:flex;align-items:center;gap:8px;}
+  .currency-bar label{font-size:12px;font-weight:600;color:var(--sub);white-space:nowrap;}
+  .currency-bar select{border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:13px;font-family:'DM Sans',sans-serif;background:#fff;color:var(--ink);}
+  .currency-bar .rate-input{display:flex;align-items:center;border:1px solid var(--line);border-radius:9px;overflow:hidden;}
+  .currency-bar .rate-input span{padding:0 8px;font-size:12px;color:var(--sub);background:var(--card);align-self:stretch;display:flex;align-items:center;}
+  .currency-bar .rate-input input{border:none;outline:none;padding:8px 8px;font-size:13px;width:90px;font-family:'DM Sans',sans-serif;}
+  .currency-note{font-size:11px;color:var(--sub);flex-basis:100%;line-height:1.4;}
+  .currency-note b{color:var(--ink);}
+
+  .stepper{display:flex;align-items:flex-start;gap:0;margin-bottom:22px;overflow-x:auto;padding-bottom:4px;}
+  .step{flex:1;min-width:84px;display:flex;flex-direction:column;align-items:center;cursor:pointer;position:relative;}
+  .step .circle{width:30px;height:30px;border-radius:50%;background:#fff;border:1.5px solid var(--line);color:var(--sub);font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;transition:all .15s;z-index:1;}
+  .step .line{position:absolute;top:15px;left:50%;width:100%;height:2px;background:var(--line);z-index:0;}
+  .step:last-child .line{display:none;}
+  .step .lbl{font-size:10.5px;color:var(--sub);margin-top:7px;text-align:center;line-height:1.3;max-width:90px;font-weight:500;}
+  .step.active .circle{background:var(--blue);border-color:var(--blue);color:#fff;transform:scale(1.08);}
+  .step.active .lbl{color:var(--ink);font-weight:700;}
+  .step.done .circle{background:var(--blue-dark);border-color:var(--blue-dark);color:#fff;}
+  .step.done .line{background:var(--blue-dark);}
+
+  .panel{display:none;}
+  .panel.active{display:block;animation:fade .2s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;margin-bottom:16px;box-shadow:var(--shadow-sm);}
+  .card h2{font-size:19px;font-weight:700;margin-bottom:4px;}
+  .card .sub{font-size:13px;color:var(--sub);margin-bottom:18px;}
+  .quote{background:var(--card);border-left:3px solid var(--orange);border-radius:0 12px 12px 0;padding:14px 18px;font-size:13.5px;color:var(--sub);font-style:italic;line-height:1.55;margin-bottom:22px;}
+  .checklist{display:flex;flex-direction:column;gap:10px;}
+  .check-item{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:14px;cursor:pointer;transition:all .15s;}
+  .check-item:hover{border-color:#B5D4F4;background:#F7FAFF;}
+  .check-item.checked{border-color:var(--blue);background:#EEF3FF;}
+  .check-item input{margin-top:3px;width:16px;height:16px;accent-color:var(--blue);flex:0 0 auto;}
+  .check-item .num-badge{flex:0 0 auto;width:22px;height:22px;border-radius:7px;background:#EEF1F6;color:var(--sub);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+  .check-item.checked .num-badge{background:var(--blue);color:#fff;}
+  .check-item .body{flex:1;}
+  .check-item .title{font-size:14px;font-weight:600;margin-bottom:3px;}
+  .check-item .desc{font-size:12.5px;color:var(--sub);line-height:1.5;}
+  .check-item .desc b{color:var(--ink);font-weight:600;}
+  .counter{font-size:13px;font-weight:600;color:var(--blue);margin-bottom:16px;}
+  .counter.maxed{color:var(--orange);}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr;}}
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-size:12.5px;font-weight:600;color:var(--sub);margin-bottom:6px;}
+  .field label .hint{font-weight:400;}
+  .input-row{display:flex;align-items:center;border:1px solid var(--line);border-radius:11px;overflow:hidden;}
+  .input-row span{padding:0 12px;font-size:13px;color:var(--sub);background:var(--card);align-self:stretch;display:flex;align-items:center;border-right:1px solid var(--line);}
+  .input-row input,.input-row select{border:none;outline:none;padding:11px 12px;font-size:14px;font-family:'DM Sans',sans-serif;width:100%;background:transparent;color:var(--ink);}
+  .seg{display:flex;gap:6px;}
+  .seg button{flex:1;padding:9px 6px;border:1px solid var(--line);background:#fff;border-radius:9px;font-size:12.5px;font-weight:600;color:var(--sub);cursor:pointer;}
+  .seg button.active{background:var(--blue);border-color:var(--blue);color:#fff;}
+  .result-box{background:linear-gradient(120deg,var(--blue),var(--blue-dark));border-radius:18px;padding:24px 26px;color:#fff;}
+  .result-box .label{font-size:12px;color:#BFD3FF;font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-bottom:14px;}
+  .result-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#D9E4FF;padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.15);}
+  .result-row:last-of-type{border-bottom:none;}
+  .result-row b{color:#fff;font-weight:600;}
+  .result-big{margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.25);}
+  .result-big .num{font-size:32px;font-weight:800;font-family:'Sora',sans-serif;}
+  .result-big .cap{font-size:12.5px;color:#BFD3FF;margin-top:2px;}
+  .yearly{margin-top:14px;font-size:12.5px;color:#D9E4FF;background:rgba(255,255,255,0.12);border-radius:10px;padding:10px 12px;}
+  .agree{display:flex;align-items:center;gap:10px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line);}
+  .agree span{font-size:13px;color:var(--sub);font-weight:600;}
+  .ref-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:16px;font-size:13px;color:var(--sub);line-height:1.7;}
+  .ref-box b{color:var(--ink);}
+  .price-section{margin-bottom:20px;}
+  .price-section h3{font-size:13px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;}
+  .price-row{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;}
+  .price-row.included{background:var(--card);}
+  .price-row .info{display:flex;align-items:center;gap:10px;}
+  .price-row .name{font-size:13.5px;font-weight:600;}
+  .price-row .price{font-size:12.5px;color:var(--sub);}
+  .price-row input[type=checkbox]{width:17px;height:17px;accent-color:var(--blue);}
+  .qty-stepper{display:flex;align-items:center;gap:8px;}
+  .qty-stepper button{width:26px;height:26px;border-radius:7px;border:1px solid var(--line);background:#fff;font-size:14px;cursor:pointer;color:var(--blue);font-weight:700;}
+  .qty-stepper span{font-size:13px;font-weight:600;min-width:16px;text-align:center;}
+  .summary-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;}
+  .summary-row{display:flex;justify-content:space-between;font-size:13.5px;padding:8px 0;color:var(--sub);}
+  .summary-row b{color:var(--ink);font-weight:600;}
+  .summary-row.total{border-top:1px solid var(--line);margin-top:6px;padding-top:14px;font-size:15px;}
+  .summary-row.total b{color:var(--blue);font-size:20px;font-family:'Sora',sans-serif;}
+  .term-seg{display:flex;gap:6px;margin-bottom:18px;}
+  .term-seg button{flex:1;padding:10px 6px;border:1px solid var(--line);background:#fff;border-radius:10px;font-size:12.5px;font-weight:600;color:var(--sub);cursor:pointer;}
+  .term-seg button.active{background:var(--orange);border-color:var(--orange);color:#fff;}
+  .cb-list{display:flex;flex-direction:column;gap:8px;margin-bottom:4px;}
+  .cb-item{display:flex;align-items:flex-start;gap:10px;padding:11px 14px;background:var(--card);border-radius:12px;font-size:13px;line-height:1.4;}
+  .cb-item .dot{width:6px;height:6px;border-radius:50%;background:var(--blue);margin-top:6px;flex:0 0 auto;}
+  .empty-note{font-size:12.5px;color:var(--sub);font-style:italic;padding:14px;background:var(--card);border-radius:12px;}
+  .capture-slider{margin:18px 0 22px;}
+  .capture-slider input[type=range]{width:100%;accent-color:var(--blue);}
+  .capture-labels{display:flex;justify-content:space-between;font-size:11.5px;color:var(--sub);margin-top:6px;}
+  .roi-compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0;}
+  .roi-card{border-radius:16px;padding:20px;}
+  .roi-card.gen{background:var(--green-bg);}
+  .roi-card.inv{background:var(--card);}
+  .roi-card .lbl{font-size:12px;font-weight:600;color:var(--sub);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;}
+  .roi-card .amt{font-size:23px;font-weight:800;font-family:'Sora',sans-serif;color:var(--ink);}
+  .roi-card.gen .amt{color:#0F6E56;}
+  .multiplier{text-align:center;background:linear-gradient(120deg,var(--orange),#E56A00);border-radius:18px;padding:22px;color:#fff;margin:18px 0;}
+  .multiplier .num{font-size:40px;font-weight:800;font-family:'Sora',sans-serif;}
+  .multiplier .cap{font-size:13px;color:#FFE3C2;margin-top:4px;}
+  .breakdown-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px;}
+  .breakdown-row:last-child{border-bottom:none;}
+  .breakdown-row .bar-wrap{flex:1;margin:0 14px;height:8px;background:var(--card);border-radius:4px;overflow:hidden;}
+  .breakdown-row .bar{height:100%;background:var(--blue);border-radius:4px;}
+  .breakdown-row .lbl{width:160px;}
+  .yearly-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;}
+  .yearly-box{background:var(--card);border-radius:14px;padding:16px;text-align:center;}
+  .yearly-box .amt{font-size:19px;font-weight:800;font-family:'Sora',sans-serif;color:var(--blue);}
+  .yearly-box .lbl{font-size:11.5px;color:var(--sub);margin-top:2px;}
+  .close-tip{background:#FFF6EC;border:1px solid #FFD9A8;border-radius:14px;padding:14px 16px;font-size:12.5px;color:#854F0B;margin-top:16px;line-height:1.5;}
+  .print-btn{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;border:none;border-radius:11px;padding:13px 22px;font-size:14px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;}
+  .print-doc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:36px;}
+  .print-doc .brand{font-family:'Sora',sans-serif;font-weight:800;font-size:18px;color:var(--blue);margin-bottom:2px;}
+  .print-doc .doc-title{font-size:13px;color:var(--sub);margin-bottom:20px;}
+  table.print-table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:16px;}
+  table.print-table th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--sub);padding:8px 4px;border-bottom:1px solid var(--line);}
+  table.print-table td{padding:10px 4px;border-bottom:1px solid var(--line);}
+  table.print-table td:last-child,table.print-table th:last-child{text-align:right;}
+  .fx-pill{display:inline-block;font-size:11px;color:var(--sub);background:var(--card);border-radius:7px;padding:3px 8px;margin-left:6px;}
+  @media print{
+    body{background:#fff;padding:0;}
+    .stepper,.print-btn,.header,.currency-bar{display:none;}
+    .panel{display:none !important;}
+    #panel-7{display:block !important;}
+    .card{border:none;box-shadow:none;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <div class="lang-switch" id="lang-switch">
+      <button data-lang="pt" class="active">PT</button>
+      <button data-lang="es">ES</button>
+      <button data-lang="en">EN</button>
+    </div>
+    <div class="eyebrow" id="hdr-eyebrow"></div>
+    <h1 id="hdr-title"></h1>
+    <p id="hdr-desc"></p>
+  </div>
+
+  <div class="currency-bar">
+    <div class="grp">
+      <label id="cur-label"></label>
+      <select id="cur-select"></select>
+    </div>
+    <div class="grp">
+      <label id="rate-label"></label>
+      <div class="rate-input"><span>R$</span><input type="number" id="cur-rate" step="0.0001"></div>
+    </div>
+    <div class="currency-note" id="currency-note"></div>
+  </div>
+
+  <div class="stepper" id="stepper"></div>
+
+  <!-- ============ TAB 1 ============ -->
+  <div class="panel active" id="panel-1">
+    <div class="card">
+      <h2 id="t1-title"></h2>
+      <div class="sub" id="t1-sub"></div>
+      <div class="counter" id="p1-counter"></div>
+      <div class="checklist" id="p1-list"></div>
+    </div>
+  </div>
+
+  <!-- ============ TAB 2 ============ -->
+  <div class="panel" id="panel-2">
+    <div class="card">
+      <h2 id="t2-title"></h2>
+      <div class="sub" id="t2-sub"></div>
+      <div class="quote" id="t2-quote"></div>
+      <div class="sub" id="t2-situq" style="margin-bottom:10px;font-weight:600;color:var(--ink);"></div>
+      <div class="checklist" id="p2-situations" style="margin-bottom:24px;"></div>
+
+      <div class="grid2">
+        <div>
+          <div class="field">
+            <label id="g-custo-label"></label>
+            <div class="input-row"><span id="g-custo-sym">$</span><input type="number" id="g-custo" value="2500" min="0" step="50"></div>
+          </div>
+          <div class="field">
+            <label id="g-horas-label"></label>
+            <div class="input-row"><input type="number" id="g-horas" value="8" min="1" max="14" step="0.5"><span id="g-horas-unit"></span></div>
+          </div>
+          <div class="field">
+            <label id="g-dias-label"></label>
+            <div class="input-row"><input type="number" id="g-dias" value="20" min="1" max="31" step="1"><span id="g-dias-unit"></span></div>
+          </div>
+          <div class="field">
+            <label id="g-tempo-label"></label>
+            <div class="seg" id="g-tempo-seg"></div>
+          </div>
+        </div>
+        <div>
+          <div class="result-box">
+            <div class="label" id="g-result-label"></div>
+            <div class="result-row"><span id="g-vh-label"></span><b id="g-vh">$ 0,00</b></div>
+            <div class="result-row"><span id="g-formula-label"></span><b id="g-formula">–</b></div>
+            <div class="result-big">
+              <div class="num" id="g-total">$ 0,00</div>
+              <div class="cap"><span id="g-cap-label"></span> <span id="g-pct"></span></div>
+            </div>
+            <div class="yearly" id="g-ano"></div>
+          </div>
+        </div>
+      </div>
+      <div class="agree"><span id="t2-agree"></span></div>
+    </div>
+  </div>
+
+  <!-- ============ TAB 3 ============ -->
+  <div class="panel" id="panel-3">
+    <div class="card">
+      <h2 id="t3-title"></h2>
+      <div class="sub" id="t3-sub"></div>
+      <div class="quote" id="t3-quote"></div>
+      <div class="sub" id="t3-situq" style="margin-bottom:10px;font-weight:600;color:var(--ink);"></div>
+      <div class="checklist" id="p3-situations" style="margin-bottom:24px;"></div>
+
+      <div class="grid2">
+        <div>
+          <div class="field">
+            <label id="a-equipes-label"></label>
+            <div class="input-row"><input type="number" id="a-equipes" value="4" min="1" step="1"><span id="a-equipes-unit"></span></div>
+          </div>
+          <div class="field">
+            <label id="a-ticket-label"></label>
+            <div class="input-row"><span id="a-ticket-sym">$</span><input type="number" id="a-ticket" value="250" min="0" step="10"></div>
+          </div>
+          <div class="field">
+            <label id="a-semanas-label"></label>
+            <div class="input-row"><input type="number" id="a-semanas" value="4" min="1" max="6" step="1"><span id="a-semanas-unit"></span></div>
+          </div>
+        </div>
+        <div>
+          <div class="result-box">
+            <div class="label" id="a-result-label"></div>
+            <div class="result-row"><span id="a-sub-label"></span><b id="a-sub">$ 0,00</b></div>
+            <div class="result-row"><span id="a-formula-label"></span><b id="a-formula">–</b></div>
+            <div class="result-big">
+              <div class="num" id="a-total">$ 0,00</div>
+              <div class="cap" id="a-cap-label"></div>
+            </div>
+            <div class="yearly" id="a-ano"></div>
+          </div>
+        </div>
+      </div>
+      <div class="agree"><span id="t3-agree"></span></div>
+    </div>
+  </div>
+
+  <!-- ============ TAB 4 ============ -->
+  <div class="panel" id="panel-4">
+    <div class="card">
+      <h2 id="t4-title"></h2>
+      <div class="sub" id="t4-sub"></div>
+      <div class="quote" id="t4-quote"></div>
+      <div class="sub" id="t4-situq" style="margin-bottom:10px;font-weight:600;color:var(--ink);"></div>
+      <div class="checklist" id="p4-situations" style="margin-bottom:24px;"></div>
+
+      <div class="grid2">
+        <div>
+          <div class="field">
+            <label id="c-viaturas-label"></label>
+            <div class="input-row"><input type="number" id="c-viaturas" value="4" min="1" step="1"><span id="c-viaturas-unit"></span></div>
+          </div>
+          <div class="field">
+            <label id="c-litro-label"></label>
+            <div class="input-row"><span id="c-litro-sym">$</span><input type="number" id="c-litro" value="1.20" min="0" step="0.05"></div>
+          </div>
+          <div class="field">
+            <label id="c-tanque-label"></label>
+            <div class="input-row"><input type="number" id="c-tanque" value="50" min="1" step="1"><span id="c-tanque-unit"></span></div>
+          </div>
+          <div class="field">
+            <label id="c-fracao-label"></label>
+            <div class="seg" id="c-fracao-seg"></div>
+          </div>
+        </div>
+        <div>
+          <div class="result-box">
+            <div class="label" id="c-result-label"></div>
+            <div class="result-row"><span id="c-custodia-label"></span><b id="c-custodia">$ 0,00</b></div>
+            <div class="result-row"><span id="c-formula-label"></span><b id="c-formula">–</b></div>
+            <div class="result-big">
+              <div class="num" id="c-total">$ 0,00</div>
+              <div class="cap" id="c-cap-label"></div>
+            </div>
+            <div class="yearly" id="c-ano"></div>
+          </div>
+        </div>
+      </div>
+      <div class="ref-box" id="c-refbox"></div>
+      <div class="agree"><span id="t4-agree"></span></div>
+    </div>
+  </div>
+
+  <!-- ============ TAB 5 ============ -->
+  <div class="panel" id="panel-5">
+    <div class="card">
+      <h2 id="t5-title"></h2>
+      <div class="sub" id="t5-sub"></div>
+
+      <h3 style="font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--sub);margin-bottom:10px;" id="t5-term-title"></h3>
+      <div class="term-seg" id="term-seg"></div>
+
+      <div class="price-section">
+        <h3 id="t5-impl-title"></h3>
+        <div class="price-row">
+          <div class="info"><input type="checkbox" id="impl-check"><span class="name" id="impl-name"></span></div>
+          <span class="price" id="impl-price"></span>
+        </div>
+      </div>
+
+      <div class="price-section">
+        <h3 id="t5-lic-title"></h3>
+        <div class="price-row">
+          <div class="info"><span class="name" id="lic-colab-name"></span></div>
+          <div class="qty-stepper">
+            <button onclick="changeLic(-1)">–</button><span id="lic-colab-qty">1</span><button onclick="changeLic(1)">+</button>
+          </div>
+        </div>
+        <div class="sub" id="lic-colab-note" style="margin-top:-4px;margin-bottom:8px;"></div>
+        <div class="price-row included">
+          <div class="info"><input type="checkbox" id="lic-gestor-check" checked><span class="name" id="lic-gestor-name"></span></div>
+          <span class="price" id="lic-gestor-price"></span>
+        </div>
+      </div>
+
+      <div class="price-section">
+        <h3 id="t5-mod89-title"></h3>
+        <div id="mod-89"></div>
+      </div>
+
+      <div class="price-section">
+        <h3 id="t5-mod169-title"></h3>
+        <div id="mod-169"></div>
+      </div>
+
+      <div class="price-section">
+        <h3 id="t5-mod299-title"></h3>
+        <div id="mod-299"></div>
+      </div>
+
+      <div class="price-section">
+        <h3 id="t5-ia-title"></h3>
+        <div id="mod-ia"></div>
+      </div>
+
+      <div class="price-section">
+        <h3 id="t5-comm-title"></h3>
+        <div class="field">
+          <label id="t5-wa-label"></label>
+          <div class="input-row"><select id="wa-select"></select></div>
+        </div>
+      </div>
+
+      <div class="price-section">
+        <h3 id="t5-resumo-title"></h3>
+        <div class="summary-card">
+          <div class="summary-row"><span id="s-mensual-label"></span><b id="s-mensual-brl">R$ 0,00</b></div>
+          <div class="summary-row"><span id="s-term-label"></span><b id="s-term-brl">R$ 0,00</b></div>
+          <div class="summary-row"><span id="s-impl-label"></span><b id="s-impl-brl">R$ 0,00</b></div>
+          <div class="summary-row total"><span id="s-total-label"></span><b id="s-total-brl">R$ 0,00</b></div>
+          <div class="summary-row total" style="border-top:2px dashed var(--line);"><span id="s-totalcur-label"></span><span class="fx-pill" id="s-fx-pill"></span><b id="s-total-cur">US$ 0,00</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TAB 6 ============ -->
+  <div class="panel" id="panel-6">
+    <div class="card">
+      <h2 id="t6-title"></h2>
+      <div class="sub" id="t6-sub"></div>
+
+      <h3 style="font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--sub);margin-bottom:8px;" id="t6-primary-title"></h3>
+      <div class="cb-list" id="cb-primary"></div>
+
+      <h3 style="font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--sub);margin:18px 0 8px;" id="t6-secondary-title"></h3>
+      <div class="cb-list" id="cb-secondary"></div>
+
+      <div class="capture-slider">
+        <div class="sub" id="t6-captura-desc" style="margin-bottom:8px;"></div>
+        <input type="range" id="cb-captura" min="20" max="100" value="100" step="5">
+        <div class="capture-labels"><span>20%</span><span id="cb-captura-val" style="font-weight:700;color:var(--ink);">100%</span><span>100%</span></div>
+        <div class="sub" id="cb-captura-calc" style="margin-top:6px;">—</div>
+      </div>
+
+      <div class="roi-compare">
+        <div class="roi-card gen">
+          <div class="lbl" id="t6-gerado-label"></div>
+          <div class="amt" id="cb-gerado">$ 0,00</div>
+          <div class="sub" id="t6-gerado-sub" style="margin-top:4px;"></div>
+        </div>
+        <div class="roi-card inv">
+          <div class="lbl" id="t6-invest-label"></div>
+          <div class="amt" id="cb-invest">$ 0,00</div>
+          <div class="sub" id="t6-invest-sub" style="margin-top:4px;"></div>
+        </div>
+      </div>
+
+      <div class="multiplier">
+        <div class="num" id="cb-mult">0×</div>
+        <div class="cap" id="cb-mult-desc"></div>
+      </div>
+
+      <h3 style="font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--sub);margin-bottom:8px;" id="t6-detalle-title"></h3>
+      <div class="breakdown-row"><span class="lbl" id="t6-bd-g"></span><div class="bar-wrap"><div class="bar" id="cb-bar-g" style="width:0%;"></div></div><b id="cb-val-g">$ 0,00</b></div>
+      <div class="breakdown-row"><span class="lbl" id="t6-bd-a"></span><div class="bar-wrap"><div class="bar" id="cb-bar-a" style="width:0%;"></div></div><b id="cb-val-a">$ 0,00</b></div>
+      <div class="breakdown-row"><span class="lbl" id="t6-bd-c"></span><div class="bar-wrap"><div class="bar" id="cb-bar-c" style="width:0%;"></div></div><b id="cb-val-c">$ 0,00</b></div>
+
+      <div class="yearly-grid">
+        <div class="yearly-box"><div class="amt" id="cb-ano-gerado">$ 0</div><div class="lbl" id="t6-ano-gerado-label"></div></div>
+        <div class="yearly-box"><div class="amt" id="cb-ano-invest">$ 0</div><div class="lbl" id="t6-ano-invest-label"></div></div>
+      </div>
+
+      <div class="close-tip" id="t6-closetip"></div>
+    </div>
+  </div>
+
+  <!-- ============ TAB 7 ============ -->
+  <div class="panel" id="panel-7">
+    <div class="card">
+      <h2 id="t7-title"></h2>
+      <div class="sub" id="t7-sub"></div>
+      <button class="print-btn" onclick="window.print()" id="t7-printbtn"></button>
+    </div>
+
+    <div class="print-doc" id="print-content">
+      <div class="brand">Field Control</div>
+      <div class="doc-title" id="t7-doctitle"></div>
+
+      <table class="print-table">
+        <thead><tr><th id="t7-th-item"></th><th id="t7-th-qty"></th><th id="t7-th-val"></th></tr></thead>
+        <tbody id="print-items"></tbody>
+      </table>
+
+      <div class="summary-card" style="margin-bottom:20px;">
+        <div class="summary-row"><span id="pr-subtotal-label"></span><b id="pr-subtotal-brl">R$ 0,00</b></div>
+        <div class="summary-row"><span id="pr-term-label"></span><b id="pr-term-brl">R$ 0,00</b></div>
+        <div class="summary-row total"><span id="pr-totalcur-label"></span><b id="pr-total-cur">US$ 0,00</b></div>
+        <div class="sub" style="margin-top:8px;" id="pr-fx-note"></div>
+      </div>
+
+      <h3 style="font-size:14px;margin-bottom:10px;" id="t7-representa-title"></h3>
+      <div class="yearly-grid" style="margin-bottom:16px;">
+        <div class="yearly-box"><div class="amt" id="pr-gerado">$ 0</div><div class="lbl" id="pr-gerado-label"></div></div>
+        <div class="yearly-box"><div class="amt" id="pr-invest">$ 0</div><div class="lbl" id="pr-invest-label"></div></div>
+      </div>
+      <div class="sub" id="pr-diff"></div>
+      <div class="sub" style="margin-top:6px;font-weight:600;color:var(--ink);" id="pr-mult"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function tmpl(str, vars){ return str.replace(/\{(\w+)\}/g, (m,k)=> (k in vars ? vars[k] : m)); }
+
+const CUR_NAMES = {
+  pt:{USD:'Dólar americano (USD)',BRL:'Real brasileiro (BRL)',ARS:'Peso argentino (ARS)',CLP:'Peso chileno (CLP)',COP:'Peso colombiano (COP)',PEN:'Sol peruano (PEN)',UYU:'Peso uruguaio (UYU)',PYG:'Guarani paraguaio (PYG)',BOB:'Boliviano (BOB)'},
+  es:{USD:'Dólar estadounidense (USD)',BRL:'Real brasileño (BRL)',ARS:'Peso argentino (ARS)',CLP:'Peso chileno (CLP)',COP:'Peso colombiano (COP)',PEN:'Sol peruano (PEN)',UYU:'Peso uruguayo (UYU)',PYG:'Guaraní paraguayo (PYG)',BOB:'Boliviano (BOB)'},
+  en:{USD:'US Dollar (USD)',BRL:'Brazilian Real (BRL)',ARS:'Argentine Peso (ARS)',CLP:'Chilean Peso (CLP)',COP:'Colombian Peso (COP)',PEN:'Peruvian Sol (PEN)',UYU:'Uruguayan Peso (UYU)',PYG:'Paraguayan Guaraní (PYG)',BOB:'Bolivian Boliviano (BOB)'}
+};
+const CURRENCIES = [
+  {code:'USD', symbol:'US$', locale:'en-US', decimals:2, rate:5.30},
+  {code:'BRL', symbol:'R$', locale:'pt-BR', decimals:2, rate:1},
+  {code:'ARS', symbol:'AR$', locale:'es-AR', decimals:0, rate:0.0062},
+  {code:'CLP', symbol:'CL$', locale:'es-CL', decimals:0, rate:0.0056},
+  {code:'COP', symbol:'COL$', locale:'es-CO', decimals:0, rate:0.00125},
+  {code:'PEN', symbol:'S/', locale:'es-PE', decimals:2, rate:1.42},
+  {code:'UYU', symbol:'$U', locale:'es-UY', decimals:0, rate:0.128},
+  {code:'PYG', symbol:'₲', locale:'es-PY', decimals:0, rate:0.00071},
+  {code:'BOB', symbol:'Bs', locale:'es-BO', decimals:2, rate:0.77},
+];
+let currentCurrency = CURRENCIES[0];
+let currentLang = 'pt';
+
+function fmtCur(value){
+  const c = currentCurrency;
+  const v = (isNaN(value)?0:value);
+  const n = v.toLocaleString(c.locale, {minimumFractionDigits:c.decimals, maximumFractionDigits:c.decimals});
+  return c.symbol+' '+n;
+}
+function fmtCur0(value){
+  const c = currentCurrency;
+  const v = Math.round(isNaN(value)?0:value);
+  return c.symbol+' '+v.toLocaleString(c.locale, {maximumFractionDigits:0});
+}
+function fmtBRL(value){
+  const v=(isNaN(value)?0:value);
+  return 'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+function brlToCur(brlValue){
+  if(currentCurrency.code==='BRL') return brlValue;
+  return brlValue/currentCurrency.rate;
+}
+
+const I18N = {
+  pt: {
+    eyebrow:"Playbook comercial · Internacional", title:"Painel de ROI",
+    headerDesc:"Da dor do cliente ao valor gerado — e à proposta comercial, tudo em um só lugar.",
+    curLabel:"Moeda do cliente", rateLabel:"Taxa de câmbio", rateLabelBase:"Moeda base da Field Control",
+    currencyNote:"Taxas de referência editáveis — <b>verifique e atualize</b> o valor antes de cada negociação. Os cálculos das abas 2 a 4 são preenchidos já na moeda do cliente; só a proposta da Field Control (faturada em reais) é convertida com esta taxa.",
+    steps:["Problemas","Gestão","Atendimentos","Combustível","Proposta","Custo-Benefício","Imprimir"],
+    problemaLabel:"Problema:", solucaoLabel:"Solução:", counterSuffix:" selecionados (máx.)",
+    t1:{title:"Problemas que resolvemos", sub:"Marque, junto com o cliente, até 3 dores principais que o Field Control vai eliminar. Os itens selecionados aparecem no resumo de custo-benefício (aba 6)."},
+    t2:{title:"Redução do Tempo de Gestão e Supervisão", sub:"Redução de pelo menos 12,5% de tempo por dia útil.",
+      quote:"\"É comum que as empresas com quem eu converso se identifiquem com 3 oportunidades de ganhar mais dinheiro. E eu faço questão de fazer esse cálculo pra ver se isso também é coerente pra você.\"",
+      situq:"Dessas atividades, qual hoje mais consome tempo da sua equipe administrativa e gera mais retrabalho no dia a dia?",
+      custoLabel:"1 · Custo do funcionário administrativo", custoHint:"(salário mensal bruto)",
+      horasLabel:"2 · Horas trabalhadas por dia", horasUnit:"horas/dia",
+      diasLabel:"3 · Dias úteis no mês", diasUnit:"dias",
+      tempoLabel:"4 · Tempo por dia em tarefas manuais",
+      resultLabel:"Resultado — gargalo mensal", vhLabel:"Valor da hora (custo ÷ dias ÷ horas)", formulaLabel:"Fórmula",
+      capLabel:"de desperdício / mês", pctSuffix:"% do custo mensal", anoPrefix:"No ano, isso representa ", agree:"Concorda?"},
+    t3:{title:"Mais Atendimentos com a Mesma Equipe", sub:"Potencial de pelo menos +1 atendimento por equipe por semana.",
+      quote:"\"Com base na experiência com centenas de empresas de serviços em campo, é comum observar um aumento de, no mínimo, um atendimento adicional por técnico por semana após uma gestão mais eficiente. Esse ganho vem de roteirização inteligente, redução de deslocamentos, maior pontualidade, melhor aproveitamento da agenda, fim da ida ao escritório para receber as atividades e acompanhamento em tempo real. Vamos calcular quanto a empresa está deixando de ganhar com pequenas mudanças na organização e controle?\"",
+      situq:"Dessas situações, quais são mais comuns na rotina da sua equipe de campo hoje?",
+      equipesLabel:"1 · Quantidade de equipes de campo", equipesUnit:"equipes",
+      ticketLabel:"2 · Valor médio do chamado", semanasLabel:"3 · Semanas no mês", semanasUnit:"semanas",
+      resultLabel:"Resultado — ganho de receita", subLabel:"Equipes × ticket médio", formulaLabel:"Fórmula",
+      capLabel:"receita adicional / mês", anoPrefix:"No ano, isso representa ", agree:"Concorda?"},
+    t4:{title:"Economia de Combustível", sub:"Otimização mínima de 10% do trajeto — estimativa conservadora para rotas manuais.",
+      quote:"\"Independente da cidade em que você atua, sabemos que o combustível vem se tornando cada dia mais caro em toda a região, correto? Ao utilizar o Field Control com rotas automáticas, controle dos trajetos atrelado às ordens de serviço, gestão dos veículos e agendamentos recorrentes ou pontuais — a economia é real e mensurável. Vamos calcular?\"",
+      situq:"Quais dessas situações acontecem na operação hoje?",
+      viaturasLabel:"1 · Quantidade de viaturas", viaturasUnit:"viaturas",
+      litroLabel:"2 · Valor do litro de combustível", tanqueLabel:"3 · Capacidade do tanque", tanqueUnit:"litros",
+      fracaoLabel:"4 · Quanto gasta de tanque por dia?", fracaoOpts:["1 tanque","½ tanque","¼ tanque"],
+      resultLabel:"Resultado — economia com combustível", custodiaLabel:"Custo/dia (viaturas × litro × tanque × fração)",
+      formulaLabel:"Fórmula (× 20 dias × 10%)", capLabel:"economia mensal em combustível", anoPrefix:"No ano, isso representa ", agree:"Concorda?",
+      refboxTitle:"Fonte de referência — cenário conservador.",
+      refboxText:"Se a viatura consome 1 tanque por dia com tanque médio de 50 litros, o custo diário depende do preço local do combustível. Em 20 dias úteis, esse custo se multiplica por vinte ao mês por veículo. Com uma otimização mínima de 10% do trajeto, a economia diária equivale a 5 litros — um valor que já cobre boa parte do investimento em tecnologia."},
+    t5:{title:"Proposta Comercial", sub:"Selecione os itens que o cliente vai contratar. O total é calculado automaticamente e convertido para a moeda do cliente.",
+      termTitle:"Tipo de assinatura", termLabels:{1:"Mensal",12:"Anual (12m)",24:"Bienal (24m)",36:"Trienal (36m)"},
+      implTitle:"Implementação", implName:"Implementação — Serviço Premium", implOnceSuffix:"pagamento único",
+      licTitle:"Licenças", licColabName:"Licença — App do Colaborador", licColabNote:"por licença / mês", licGestorName:"Licença — App do Gestor",
+      mod89Title:"Módulos — ", mod169Title:"Módulos — ", mod299Title:"Módulo — ",
+      iaTitle:"Créditos de IA (escolha um pacote)", iaNone:"Nenhum", iaPrefix:"Pacote de créditos IA — ",
+      commTitle:"Comunicação", waLabel:"Pacote de mensagens de WhatsApp",
+      waOptions:["Nenhum","1.000 mensagens","5.000 mensagens","10.000 mensagens"],
+      resumoTitle:"Resumo da proposta", mensualLabel:"Subtotal recorrente mensal (catálogo)",
+      termPeriodTemplate:"Total do período ({term})", implLabel:"Implementação (pagamento único)",
+      totalLabel:"Investimento total em catálogo (R$)", totalCurLabel:"Investimento total — moeda do cliente",
+      baseCurrencyLabel:"Moeda base"},
+    t6:{title:"Custo × Benefício", sub:"O valor que o Field Control gera todo mês, ao lado do investimento da proposta — ambos na moeda do cliente.",
+      primaryTitle:"Problemas principais que o Field Control resolve", secondaryTitle:"Problemas secundários que o Field Control também resolve",
+      capturaDesc:"Captura esperada com o Field Control — nem tudo se converte em economia desde o primeiro dia. Ajuste quanto do valor gerado realmente se traduz para o cliente.",
+      capturaCalcTemplate:"De {potencial} de potencial mensal, consideramos {pct}% = {gerado} por mês.",
+      geradoLabel:"Valor gerado / mês", geradoSub:"gestão + atendimentos + combustível",
+      investLabel:"Investimento / mês", investSub:"proposta comercial (aba 5)",
+      multDescTemplate:"Para cada {sym} 1 investido, o Field Control devolve {val} em valor por mês.",
+      detalleTitle:"Detalhamento", bdG:"Gestão e Supervisão", bdA:"Mais Atendimentos", bdC:"Economia de Combustível",
+      anoGeradoLabel:"Valor gerado no ano", anoInvestLabel:"Investimento no ano",
+      closetip:"Como fechar: mostre a diferença de tamanho entre as barras — o valor gerado supera muitas vezes o investimento. Esse é o ROI que justifica o \"sim\".",
+      emptyProblems:"Selecione os problemas na aba 1 para exibi-los aqui.", emptySituations:"Marque itens nos checklists das abas 2, 3 e 4 para exibi-los aqui."},
+    t7:{title:"Imprimir / Salvar PDF", sub:"Sugestão: na caixa de impressão, escolha \"Salvar como PDF\" para enviar ao cliente.", printbtn:"Imprimir / Salvar PDF",
+      doctitle:"Proposta comercial internacional", thItem:"Item", thQty:"Qtd.", thVal:"Valor / mês",
+      subtotalLabel:"Subtotal mensal (R$)", termLabel:"Total do período", totalCurLabel:"Investimento total — moeda do cliente",
+      fxNoteTemplate:"Taxa de câmbio: 1 {code} = R$ {rate}", fxNoteBase:"Proposta na moeda base (BRL)",
+      representaTitle:"O que isso representa em valor", geradoLabel:"Valor gerado / mês", investLabel:"Investimento / mês",
+      diffTemplate:"A cada mês, {diff} ficam a favor da sua operação — valor que hoje escapa sem o Field Control."}
+  },
+  es: {
+    eyebrow:"Playbook comercial · Internacional", title:"Panel de ROI",
+    headerDesc:"Del dolor del cliente al valor generado — y a la propuesta comercial, todo en un solo lugar.",
+    curLabel:"Moneda del cliente", rateLabel:"Tipo de cambio", rateLabelBase:"Moneda base de Field Control",
+    currencyNote:"Tasas de referencia editables — <b>verifique y actualice</b> el valor antes de cada negociación. Los cálculos de las pestañas 2 a 4 se ingresan ya en la moneda del cliente; solo la propuesta de Field Control (facturada en reales) se convierte con esta tasa.",
+    steps:["Problemas","Gestión","Atenciones","Combustible","Propuesta","Costo-Beneficio","Imprimir"],
+    problemaLabel:"Problema:", solucaoLabel:"Solución:", counterSuffix:" seleccionados (máx.)",
+    t1:{title:"Problemas que resolvemos", sub:"Marque, junto con el cliente, hasta 3 dolores principales que Field Control va a eliminar. Los elementos seleccionados aparecen en el resumen de costo-beneficio (pestaña 6)."},
+    t2:{title:"Reducción del Tiempo de Gestión y Supervisión", sub:"Reducción de al menos 12,5% del tiempo por día hábil.",
+      quote:"\"Es habitual que las empresas con las que converso se identifiquen con 3 oportunidades de ganar más dinero. Y me aseguro de hacer este cálculo para ver si también es coherente para usted.\"",
+      situq:"De estas actividades, ¿cuál consume hoy más tiempo de su equipo administrativo y genera más retrabajo en el día a día?",
+      custoLabel:"1 · Costo del empleado administrativo", custoHint:"(salario mensual bruto)",
+      horasLabel:"2 · Horas trabajadas por día", horasUnit:"horas/día",
+      diasLabel:"3 · Días hábiles en el mes", diasUnit:"días",
+      tempoLabel:"4 · Tiempo por día en tareas manuales",
+      resultLabel:"Resultado — cuello de botella mensual", vhLabel:"Valor de la hora (costo ÷ días ÷ horas)", formulaLabel:"Fórmula",
+      capLabel:"de desperdicio / mes", pctSuffix:"% del costo mensual", anoPrefix:"En el año, esto representa ", agree:"¿Está de acuerdo?"},
+    t3:{title:"Más Atenciones con el Mismo Equipo", sub:"Potencial de al menos +1 atención por equipo por semana.",
+      quote:"\"Con base en la experiencia con cientos de empresas de servicios en campo, es común observar un aumento de, como mínimo, una atención adicional por técnico por semana tras una gestión más eficiente. Esta ganancia viene de la optimización de rutas, la reducción de desplazamientos, mayor puntualidad, mejor aprovechamiento de la agenda, el fin de los viajes a la oficina para recibir las tareas y el seguimiento en tiempo real. ¿Calculamos cuánto está dejando de ganar la empresa con pequeños cambios en la organización y el control?\"",
+      situq:"De estas situaciones, ¿cuáles son más comunes en la rutina de su equipo de campo hoy?",
+      equipesLabel:"1 · Cantidad de equipos de campo", equipesUnit:"equipos",
+      ticketLabel:"2 · Valor promedio del llamado", semanasLabel:"3 · Semanas en el mes", semanasUnit:"semanas",
+      resultLabel:"Resultado — ganancia de ingresos", subLabel:"Equipos × valor del llamado", formulaLabel:"Fórmula",
+      capLabel:"ingreso adicional / mes", anoPrefix:"En el año, esto representa ", agree:"¿Está de acuerdo?"},
+    t4:{title:"Ahorro de Combustible", sub:"Optimización mínima del 10% del trayecto — estimación conservadora para rutas manuales.",
+      quote:"\"Sin importar la ciudad en la que opere, el combustible se vuelve cada día más caro en toda la región, ¿correcto? Al utilizar Field Control con rutas automáticas, control de trayectos vinculado a las órdenes de servicio, gestión de vehículos y citas recurrentes o puntuales — el ahorro es real y medible. ¿Calculamos?\"",
+      situq:"¿Cuáles de estas situaciones ocurren hoy en la operación?",
+      viaturasLabel:"1 · Cantidad de vehículos", viaturasUnit:"vehículos",
+      litroLabel:"2 · Valor del litro de combustible", tanqueLabel:"3 · Capacidad del tanque", tanqueUnit:"litros",
+      fracaoLabel:"4 · ¿Cuánto gasta de tanque por día?", fracaoOpts:["1 tanque","½ tanque","¼ tanque"],
+      resultLabel:"Resultado — ahorro de combustible", custodiaLabel:"Costo/día (vehículos × litro × tanque × fracción)",
+      formulaLabel:"Fórmula (× 20 días × 10%)", capLabel:"ahorro mensual en combustible", anoPrefix:"En el año, esto representa ", agree:"¿Está de acuerdo?",
+      refboxTitle:"Fuente de referencia — escenario conservador.",
+      refboxText:"Si el vehículo consume 1 tanque por día con un tanque promedio de 50 litros, el costo diario depende del precio local del combustible. En 20 días hábiles, ese costo se multiplica por veinte al mes por vehículo. Con una optimización mínima del 10% del trayecto, el ahorro diario equivale a 5 litros — un valor que ya cubre buena parte de la inversión en tecnología."},
+    t5:{title:"Propuesta Comercial", sub:"Seleccione los ítems que el cliente va a contratar. El total se calcula automáticamente y se convierte a la moneda del cliente.",
+      termTitle:"Tipo de suscripción", termLabels:{1:"Mensual",12:"Anual (12m)",24:"Bienal (24m)",36:"Trienal (36m)"},
+      implTitle:"Implementación", implName:"Implementación — Servicio Premium", implOnceSuffix:"pago único",
+      licTitle:"Licencias", licColabName:"Licencia — App del Colaborador", licColabNote:"por licencia / mes", licGestorName:"Licencia — App del Gestor",
+      mod89Title:"Módulos — ", mod169Title:"Módulos — ", mod299Title:"Módulo — ",
+      iaTitle:"Créditos de IA (elija un paquete)", iaNone:"Ninguno", iaPrefix:"Paquete de créditos IA — ",
+      commTitle:"Comunicación", waLabel:"Paquete de mensajes de WhatsApp",
+      waOptions:["Ninguno","1.000 mensajes","5.000 mensajes","10.000 mensajes"],
+      resumoTitle:"Resumen de la propuesta", mensualLabel:"Subtotal recurrente mensual (catálogo)",
+      termPeriodTemplate:"Total del período ({term})", implLabel:"Implementación (pago único)",
+      totalLabel:"Inversión total en catálogo (R$)", totalCurLabel:"Inversión total — moneda del cliente",
+      baseCurrencyLabel:"Moneda base"},
+    t6:{title:"Costo × Beneficio", sub:"El valor que Field Control genera cada mes, al lado de la inversión de la propuesta — ambos en la moneda del cliente.",
+      primaryTitle:"Problemas principales que Field Control resuelve", secondaryTitle:"Problemas secundarios que Field Control también resuelve",
+      capturaDesc:"Captura esperada con Field Control — no todo se convierte en ahorro desde el primer día. Ajuste cuánto del valor generado realmente se traduce para el cliente.",
+      capturaCalcTemplate:"De {potencial} de potencial mensual, consideramos {pct}% = {gerado} por mes.",
+      geradoLabel:"Valor generado / mes", geradoSub:"gestión + atenciones + combustible",
+      investLabel:"Inversión / mes", investSub:"propuesta comercial (pestaña 5)",
+      multDescTemplate:"Por cada {sym} 1 invertido, Field Control devuelve {val} en valor por mes.",
+      detalleTitle:"Detalle", bdG:"Gestión y Supervisión", bdA:"Más Atenciones", bdC:"Ahorro de Combustible",
+      anoGeradoLabel:"Valor generado en el año", anoInvestLabel:"Inversión en el año",
+      closetip:"Cómo cerrar: muestre la diferencia de tamaño entre las barras — el valor generado supera muchas veces la inversión. Ese es el ROI que justifica el \"sí\".",
+      emptyProblems:"Seleccione los problemas en la pestaña 1 para mostrarlos aquí.", emptySituations:"Marque ítems en los checklists de las pestañas 2, 3 y 4 para mostrarlos aquí."},
+    t7:{title:"Imprimir / Guardar PDF", sub:"Sugerencia: en el diálogo de impresión, elija \"Guardar como PDF\" para enviarlo al cliente.", printbtn:"Imprimir / Guardar PDF",
+      doctitle:"Propuesta comercial internacional", thItem:"Ítem", thQty:"Cant.", thVal:"Valor / mes",
+      subtotalLabel:"Subtotal mensual (R$)", termLabel:"Total del período", totalCurLabel:"Inversión total — moneda del cliente",
+      fxNoteTemplate:"Tipo de cambio: 1 {code} = R$ {rate}", fxNoteBase:"Propuesta en moneda base (BRL)",
+      representaTitle:"Lo que esto representa en valor", geradoLabel:"Valor generado / mes", investLabel:"Inversión / mes",
+      diffTemplate:"Cada mes, {diff} quedan a favor de su operación — valor que hoy se escapa sin Field Control."}
+  },
+  en: {
+    eyebrow:"Commercial Playbook · International", title:"ROI Dashboard",
+    headerDesc:"From the customer's pain to the value generated — and to the commercial proposal, all in one place.",
+    curLabel:"Customer's currency", rateLabel:"Exchange rate", rateLabelBase:"Field Control's base currency",
+    currencyNote:"Editable reference rates — <b>check and update</b> the value before each negotiation. The calculations in tabs 2 to 4 are entered directly in the customer's currency; only the Field Control proposal (invoiced in reais) is converted using this rate.",
+    steps:["Problems","Management","Service Calls","Fuel","Proposal","Cost-Benefit","Print"],
+    problemaLabel:"Problem:", solucaoLabel:"Solution:", counterSuffix:" selected (max.)",
+    t1:{title:"Problems We Solve", sub:"Mark, together with the customer, up to 3 main pains that Field Control will eliminate. The selected items appear in the cost-benefit summary (tab 6)."},
+    t2:{title:"Reducing Management and Supervision Time", sub:"At least a 12.5% reduction in time per business day.",
+      quote:"\"It's common for the companies I talk to to identify with 3 opportunities to make more money. And I make a point of running this calculation to see if it also holds up for you.\"",
+      situq:"Of these activities, which one takes up the most time from your administrative team today and generates the most rework day to day?",
+      custoLabel:"1 · Administrative employee cost", custoHint:"(gross monthly salary)",
+      horasLabel:"2 · Hours worked per day", horasUnit:"hours/day",
+      diasLabel:"3 · Business days in the month", diasUnit:"days",
+      tempoLabel:"4 · Time per day on manual tasks",
+      resultLabel:"Result — monthly bottleneck", vhLabel:"Hourly value (cost ÷ days ÷ hours)", formulaLabel:"Formula",
+      capLabel:"in waste / month", pctSuffix:"% of monthly cost", anoPrefix:"Over the year, this amounts to ", agree:"Do you agree?"},
+    t3:{title:"More Service Calls with the Same Team", sub:"Potential for at least +1 service call per team per week.",
+      quote:"\"Based on experience with hundreds of field service companies, it's common to see an increase of at least one additional service call per technician per week after more efficient management. This gain comes from smart routing, reduced travel, greater punctuality, better use of the schedule, no more trips to the office to pick up assignments, and real-time tracking. Shall we calculate how much the company is missing out on with small changes in organization and control?\"",
+      situq:"Of these situations, which are most common in your field team's routine today?",
+      equipesLabel:"1 · Number of field teams", equipesUnit:"teams",
+      ticketLabel:"2 · Average service call value", semanasLabel:"3 · Weeks in the month", semanasUnit:"weeks",
+      resultLabel:"Result — revenue gain", subLabel:"Teams × average ticket", formulaLabel:"Formula",
+      capLabel:"additional revenue / month", anoPrefix:"Over the year, this amounts to ", agree:"Do you agree?"},
+    t4:{title:"Fuel Savings", sub:"Minimum 10% route optimization — conservative estimate for manual routes.",
+      quote:"\"No matter which city you operate in, we know fuel keeps getting more expensive across the region, right? By using Field Control with automatic routing, trip tracking linked to service orders, vehicle management and recurring or one-off scheduling — the savings are real and measurable. Shall we calculate it?\"",
+      situq:"Which of these situations happen in the operation today?",
+      viaturasLabel:"1 · Number of vehicles", viaturasUnit:"vehicles",
+      litroLabel:"2 · Fuel price per liter", tanqueLabel:"3 · Tank capacity", tanqueUnit:"liters",
+      fracaoLabel:"4 · How much of a tank is used per day?", fracaoOpts:["1 tank","½ tank","¼ tank"],
+      resultLabel:"Result — fuel savings", custodiaLabel:"Cost/day (vehicles × price × tank × fraction)",
+      formulaLabel:"Formula (× 20 days × 10%)", capLabel:"monthly fuel savings", anoPrefix:"Over the year, this amounts to ", agree:"Do you agree?",
+      refboxTitle:"Reference source — conservative scenario.",
+      refboxText:"If the vehicle uses 1 tank per day with an average 50-liter tank, the daily cost depends on the local fuel price. Over 20 business days, that cost is multiplied by twenty per month per vehicle. With a minimum 10% route optimization, the daily savings equal 5 liters — an amount that already covers a good part of the technology investment."},
+    t5:{title:"Commercial Proposal", sub:"Select the items the customer will contract. The total is calculated automatically and converted to the customer's currency.",
+      termTitle:"Subscription type", termLabels:{1:"Monthly",12:"Annual (12m)",24:"Biennial (24m)",36:"Triennial (36m)"},
+      implTitle:"Implementation", implName:"Implementation — Premium Service", implOnceSuffix:"one-time payment",
+      licTitle:"Licenses", licColabName:"License — Team Member App", licColabNote:"per license / month", licGestorName:"License — Manager App",
+      mod89Title:"Modules — ", mod169Title:"Modules — ", mod299Title:"Module — ",
+      iaTitle:"AI credits (choose one package)", iaNone:"None", iaPrefix:"AI credits package — ",
+      commTitle:"Communication", waLabel:"WhatsApp message package",
+      waOptions:["None","1,000 messages","5,000 messages","10,000 messages"],
+      resumoTitle:"Proposal summary", mensualLabel:"Monthly recurring subtotal (catalog)",
+      termPeriodTemplate:"Period total ({term})", implLabel:"Implementation (one-time payment)",
+      totalLabel:"Total catalog investment (R$)", totalCurLabel:"Total investment — customer's currency",
+      baseCurrencyLabel:"Base currency"},
+    t6:{title:"Cost × Benefit", sub:"The value Field Control generates every month, next to the investment in the proposal — both in the customer's currency.",
+      primaryTitle:"Main problems Field Control solves", secondaryTitle:"Secondary problems Field Control also solves",
+      capturaDesc:"Expected capture with Field Control — not everything turns into savings from day one. Adjust how much of the generated value actually translates for the customer.",
+      capturaCalcTemplate:"Of {potencial} in monthly potential, we consider {pct}% = {gerado} per month.",
+      geradoLabel:"Value generated / month", geradoSub:"management + service calls + fuel",
+      investLabel:"Investment / month", investSub:"commercial proposal (tab 5)",
+      multDescTemplate:"For every {sym} 1 invested, Field Control returns {val} in value per month.",
+      detalleTitle:"Breakdown", bdG:"Management & Supervision", bdA:"More Service Calls", bdC:"Fuel Savings",
+      anoGeradoLabel:"Value generated in the year", anoInvestLabel:"Investment in the year",
+      closetip:"How to close: show the size difference between the bars — the value generated outweighs the investment many times over. That's the ROI that justifies the \"yes.\"",
+      emptyProblems:"Select the problems in tab 1 to show them here.", emptySituations:"Check items in the checklists in tabs 2, 3 and 4 to show them here."},
+    t7:{title:"Print / Save PDF", sub:"Tip: in the print dialog, choose \"Save as PDF\" to send it to the customer.", printbtn:"Print / Save PDF",
+      doctitle:"International commercial proposal", thItem:"Item", thQty:"Qty.", thVal:"Value / month",
+      subtotalLabel:"Monthly subtotal (R$)", termLabel:"Period total", totalCurLabel:"Total investment — customer's currency",
+      fxNoteTemplate:"Exchange rate: 1 {code} = R$ {rate}", fxNoteBase:"Proposal in base currency (BRL)",
+      representaTitle:"What this means in value", geradoLabel:"Value generated / month", investLabel:"Investment / month",
+      diffTemplate:"Every month, {diff} stay in favor of your operation — value that currently slips away without Field Control."}
+  }
+};
+
+const PROBLEMS = {
+  pt:[
+    {t:"Desorganização e perda de Ordens de Serviço (OSs)",p:"blocos de papel, fichas impressas ou planilhas soltas que rasgam, somem ou geram dados ilegíveis.",s:"digitalização completa das OSs — tudo na nuvem e acessível pelo app mobile do técnico."},
+    {t:"Falta de visibilidade da equipe em tempo real",p:"o gestor não sabe onde os técnicos estão, se já chegaram ao cliente ou se estão atrasados.",s:"rastreamento via GPS e status do atendimento em tempo real num painel interativo."},
+    {t:"Falhas de comunicação entre escritório e campo",p:"informações no WhatsApp se perdem, geram retrabalho e dependem de ligações constantes.",s:"comunicação centralizada no chamado — fotos, histórico, manuais e detalhes direto no app."},
+    {t:"Agendamento ineficiente e rotas mal planejadas",p:"técnicos cruzando a cidade várias vezes ao dia, gastando tempo e combustível à toa.",s:"otimização de rotas e atribuição inteligente por local e disponibilidade da equipe."},
+    {t:"Demora na emissão de relatórios e faturamento",p:"o cliente só é faturado dias depois, quando a papelada física chega à sede.",s:"assinatura digital e aprovação no local — relatório pronto para faturamento na hora."},
+    {t:"Falta de padronização na prestação do serviço",p:"cada técnico faz de um jeito, esquecendo etapas cruciais ou dados importantes.",s:"checklists obrigatórios no app, garantindo o processo padrão da empresa à risca."},
+    {t:"Gestão falha de peças e estoque em trânsito",p:"não saber quais peças foram usadas ou perder o controle do material no carro do técnico.",s:"lançamento de peças direto na OS no atendimento, facilitando estoque e cobrança."},
+    {t:"Insatisfação do cliente final (falta de transparência)",p:"clientes frustrados por não saberem a hora da chegada ou por atrasos sem aviso.",s:"links de acompanhamento estilo Uber, mostrando a chegada do técnico e mais previsibilidade."},
+    {t:"Dificuldade para medir produtividade e indicadores (KPIs)",p:'decisões "no achismo", sem saber chamados/dia, tempo médio ou índice de refação.',s:"dashboards e relatórios automáticos de desempenho individual e da equipe."},
+    {t:"Incapacidade de escalar a operação",p:"o modelo manual/papel entra em colapso com o aumento da demanda, travando novos contratos.",s:"automatização de rotinas para atender mais clientes com a mesma estrutura de gestão."}
+  ],
+  es:[
+    {t:"Desorganización y pérdida de Órdenes de Servicio (OS)",p:"bloques de papel, fichas impresas o planillas sueltas que se rompen, se pierden o generan datos ilegibles.",s:"digitalización completa de las OS — todo en la nube y accesible desde la app móvil del técnico."},
+    {t:"Falta de visibilidad del equipo en tiempo real",p:"el gestor no sabe dónde están los técnicos, si ya llegaron al cliente o si están retrasados.",s:"seguimiento vía GPS y estado de la atención en tiempo real en un panel interactivo."},
+    {t:"Fallas de comunicación entre oficina y campo",p:"la información en WhatsApp se pierde, genera retrabajo y depende de llamadas constantes.",s:"comunicación centralizada en el llamado — fotos, historial, manuales y detalles directo en la app."},
+    {t:"Programación ineficiente y rutas mal planificadas",p:"técnicos cruzando la ciudad varias veces al día, gastando tiempo y combustible en vano.",s:"optimización de rutas y asignación inteligente por ubicación y disponibilidad del equipo."},
+    {t:"Demora en la emisión de informes y facturación",p:"el cliente recién es facturado días después, cuando el papeleo físico llega a la sede.",s:"firma digital y aprobación en el lugar — informe listo para facturar al instante."},
+    {t:"Falta de estandarización en la prestación del servicio",p:"cada técnico hace las cosas a su manera, olvidando pasos cruciales o datos importantes.",s:"checklists obligatorios en la app, garantizando el proceso estándar de la empresa al pie de la letra."},
+    {t:"Gestión deficiente de piezas y stock en tránsito",p:"no saber qué piezas se usaron o perder el control del material en el vehículo del técnico.",s:"registro de piezas directo en la OS durante la atención, facilitando el stock y el cobro."},
+    {t:"Insatisfacción del cliente final (falta de transparencia)",p:"clientes frustrados por no saber la hora de llegada o por retrasos sin aviso.",s:"enlaces de seguimiento estilo Uber, mostrando la llegada del técnico y más previsibilidad."},
+    {t:"Dificultad para medir productividad e indicadores (KPI)",p:'decisiones "a ojo", sin saber llamados/día, tiempo promedio o índice de reprocesos.',s:"paneles e informes automáticos de desempeño individual y del equipo."},
+    {t:"Incapacidad de escalar la operación",p:"el modelo manual/papel colapsa con el aumento de la demanda, frenando nuevos contratos.",s:"automatización de rutinas para atender más clientes con la misma estructura de gestión."}
+  ],
+  en:[
+    {t:"Disorganization and loss of Service Orders (SOs)",p:"paper pads, printed forms or loose spreadsheets that tear, get lost or produce illegible data.",s:"complete digitization of SOs — everything in the cloud and accessible via the technician's mobile app."},
+    {t:"Lack of real-time visibility of the team",p:"the manager doesn't know where technicians are, whether they've reached the customer, or if they're running late.",s:"GPS tracking and real-time service status on an interactive dashboard."},
+    {t:"Communication failures between office and field",p:"information in WhatsApp gets lost, creates rework and depends on constant phone calls.",s:"centralized communication on the job — photos, history, manuals and details right in the app."},
+    {t:"Inefficient scheduling and poorly planned routes",p:"technicians crossing the city several times a day, wasting time and fuel for nothing.",s:"route optimization and smart assignment by location and team availability."},
+    {t:"Delay in issuing reports and invoicing",p:"the customer is only invoiced days later, once the paperwork reaches head office.",s:"digital signature and on-site approval — report ready for invoicing instantly."},
+    {t:"Lack of standardization in service delivery",p:"each technician does things their own way, missing crucial steps or important data.",s:"mandatory checklists in the app, ensuring the company's standard process is followed to the letter."},
+    {t:"Poor management of parts and stock in transit",p:"not knowing which parts were used, or losing track of material in the technician's vehicle.",s:"parts logged directly on the service order during the call, making stock and billing easier."},
+    {t:"End-customer dissatisfaction (lack of transparency)",p:"customers frustrated by not knowing the arrival time, or by delays with no notice.",s:"Uber-style tracking links, showing the technician's arrival and more predictability."},
+    {t:"Difficulty measuring productivity and KPIs",p:'"gut-feel" decisions, with no visibility into calls/day, average time or rework rate.',s:"automatic dashboards and reports on individual and team performance."},
+    {t:"Inability to scale the operation",p:"the manual/paper-based model collapses as demand grows, blocking new contracts.",s:"automated routines to serve more customers with the same management structure."}
+  ]
+};
+
+const SITUATIONS = {
+  pt:{p2:["Organização das rotas dos técnicos","Busca por técnico disponível para corretivas","Gestão de fotos e vídeos do WhatsApp","Criação manual de relatórios para clientes"],
+      p3:["Técnicos vão ao escritório antes de começar o dia","Tempo ocioso entre um atendimento e outro","Atrasos frequentes nos horários agendados","Retrabalho por falta de informação no campo"],
+      p4:["Agendamento eficiente (menos viagens perdidas)","Técnicos fazendo rotas longas sem necessidade","Falta de visibilidade do consumo por veículo","Veículos rodando sem ordens de serviço atribuídas"]},
+  es:{p2:["Organización de las rutas de los técnicos","Búsqueda de técnico disponible para correctivos","Gestión de fotos y videos de WhatsApp","Creación manual de informes para clientes"],
+      p3:["Técnicos van a la oficina antes de empezar el día","Tiempo ocioso entre una atención y otra","Retrasos frecuentes en los horarios programados","Retrabajo por falta de información en el campo"],
+      p4:["Programación eficiente (menos viajes perdidos)","Técnicos haciendo rutas largas sin necesidad","Falta de visibilidad del consumo por vehículo","Vehículos circulando sin órdenes de servicio asignadas"]},
+  en:{p2:["Organizing technician routes","Finding an available technician for corrective calls","Managing WhatsApp photos and videos","Manually creating reports for customers"],
+      p3:["Technicians go to the office before starting the day","Idle time between one service call and the next","Frequent delays in scheduled times","Rework due to lack of information in the field"],
+      p4:["Efficient scheduling (fewer wasted trips)","Technicians driving long routes unnecessarily","Lack of visibility into consumption per vehicle","Vehicles running without assigned service orders"]}
+};
+
+const MOD_KEYS = {
+  m89:['areaCliente','controleEstoque','equipamentos','gestaoVeiculos','gravacaoVideos','imagensAltaResolucao','otimizacaoRotas','pecas','prazos','solicitacoesItens','reescritaInteligente'],
+  m169:['ixc','powerBi','vhsys','otimizacaoRotasAvancada'],
+  m299:['omie']
+};
+const MOD_NAMES = {
+  pt:{areaCliente:"Área do cliente",controleEstoque:"Controle de estoque",equipamentos:"Equipamentos",gestaoVeiculos:"Gestão de Veículos",gravacaoVideos:"Gravação de vídeos",imagensAltaResolucao:"Imagens de alta resolução",otimizacaoRotas:"Otimização de rotas",pecas:"Peças",prazos:"Prazos",solicitacoesItens:"Solicitações de itens",reescritaInteligente:"Reescrita inteligente",ixc:"IXC (Integração)",powerBi:"Power BI",vhsys:"Vhsys (Integração)",otimizacaoRotasAvancada:"Otimização de rotas avançada",omie:"Omie — Controle de Estoque"},
+  es:{areaCliente:"Área del cliente",controleEstoque:"Control de stock",equipamentos:"Equipos",gestaoVeiculos:"Gestión de Vehículos",gravacaoVideos:"Grabación de videos",imagensAltaResolucao:"Imágenes de alta resolución",otimizacaoRotas:"Optimización de rutas",pecas:"Piezas",prazos:"Plazos",solicitacoesItens:"Solicitudes de ítems",reescritaInteligente:"Reescritura inteligente",ixc:"IXC (Integración)",powerBi:"Power BI",vhsys:"Vhsys (Integración)",otimizacaoRotasAvancada:"Optimización de rutas avanzada",omie:"Omie — Control de Stock"},
+  en:{areaCliente:"Customer Area",controleEstoque:"Inventory Control",equipamentos:"Equipment",gestaoVeiculos:"Vehicle Management",gravacaoVideos:"Video Recording",imagensAltaResolucao:"High-Resolution Images",otimizacaoRotas:"Route Optimization",pecas:"Parts",prazos:"Deadlines",solicitacoesItens:"Item Requests",reescritaInteligente:"Smart Rewriting",ixc:"IXC (Integration)",powerBi:"Power BI",vhsys:"Vhsys (Integration)",otimizacaoRotasAvancada:"Advanced Route Optimization",omie:"Omie — Inventory Control"}
+};
+const AI_CREDITS = [{key:'starter',name:'Starter',price:120},{key:'growth',name:'Growth',price:480},{key:'business',name:'Business',price:960}];
+const WA_PACKAGES = [{qty:0,price:0},{qty:1000,price:280},{qty:5000,price:1400},{qty:10000,price:2800}];
+
+const ROWPREFIX = {pt:'Módulo — ', es:'Módulo — ', en:'Module — '};
+function perMonth(){ return currentLang==='en' ? 'month' : currentLang==='pt' ? 'mês' : 'mes'; }
+
+let currentTab = 1;
+let p1Selected = [];
+let situSelected = {p2:[], p3:[], p4:[]};
+let selectedModules = {};
+let selectedAI = null;
+let waIdx = 0;
+let licQty = 1;
+let tempoManual = 3;
+let fracaoTanque = 1;
+let termMultiplier = 1;
+
+const curSelect = document.getElementById('cur-select');
+function rebuildCurrencySelect(){
+  const prevValue = currentCurrency.code;
+  curSelect.innerHTML='';
+  CURRENCIES.forEach(c=>{
+    const opt=document.createElement('option');
+    opt.value=c.code; opt.textContent=CUR_NAMES[currentLang][c.code];
+    curSelect.appendChild(opt);
+  });
+  curSelect.value = prevValue;
+}
+const rateInput = document.getElementById('cur-rate');
+function updateRateUI(){
+  const c=currentCurrency;
+  document.getElementById('rate-label').textContent = c.code==='BRL' ? I18N[currentLang].rateLabelBase : I18N[currentLang].rateLabel;
+  rateInput.value = c.rate;
+  rateInput.disabled = c.code==='BRL';
+  document.getElementById('g-custo-sym').textContent=c.symbol;
+  document.getElementById('a-ticket-sym').textContent=c.symbol;
+  document.getElementById('c-litro-sym').textContent=c.symbol;
+}
+curSelect.addEventListener('change',()=>{
+  currentCurrency = CURRENCIES.find(c=>c.code===curSelect.value);
+  updateRateUI();
+  recalcAll();
+});
+rateInput.addEventListener('input',()=>{
+  currentCurrency.rate = parseFloat(rateInput.value)||currentCurrency.rate;
+  recalcAll();
+});
+
+const stepperEl = document.getElementById('stepper');
+function updateStepperState(){
+  document.querySelectorAll('.step').forEach(s=>{
+    const t=parseInt(s.dataset.tab);
+    s.classList.toggle('active', t===currentTab);
+    s.classList.toggle('done', t<currentTab);
+  });
+}
+function rebuildStepper(){
+  stepperEl.innerHTML='';
+  I18N[currentLang].steps.forEach((lbl,i)=>{
+    const s=document.createElement('div');
+    s.className='step';
+    s.dataset.tab=i+1;
+    s.innerHTML=`<div class="circle">${i+1}</div><div class="line"></div><div class="lbl">${lbl}</div>`;
+    s.addEventListener('click',()=>goToTab(i+1));
+    stepperEl.appendChild(s);
+  });
+  updateStepperState();
+}
+function goToTab(n){
+  currentTab = n;
+  updateStepperState();
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+n).classList.add('active');
+}
+
+const p1List = document.getElementById('p1-list');
+function updateP1Counter(){
+  const c = document.getElementById('p1-counter');
+  c.textContent = p1Selected.length+' / 3'+I18N[currentLang].counterSuffix;
+  c.classList.toggle('maxed', p1Selected.length>=3);
+}
+function rebuildProblems(){
+  p1List.innerHTML='';
+  const L = I18N[currentLang];
+  PROBLEMS[currentLang].forEach((item,i)=>{
+    const el = document.createElement('div');
+    el.className='check-item'+(p1Selected.includes(i)?' checked':'');
+    el.innerHTML = `<span class="num-badge">${i+1}</span>
+      <input type="checkbox" data-i="${i}" ${p1Selected.includes(i)?'checked':''}>
+      <div class="body">
+        <div class="title">${item.t}</div>
+        <div class="desc"><b>${L.problemaLabel}</b> ${item.p}</div>
+        <div class="desc"><b>${L.solucaoLabel}</b> ${item.s}</div>
+      </div>`;
+    const cb = el.querySelector('input');
+    el.addEventListener('click',(e)=>{
+      if(e.target.tagName!=='INPUT'){cb.checked=!cb.checked;}
+      if(cb.checked && p1Selected.length>=3 && !p1Selected.includes(i)){
+        cb.checked=false; return;
+      }
+      if(cb.checked){ if(!p1Selected.includes(i)) p1Selected.push(i); el.classList.add('checked'); }
+      else { p1Selected = p1Selected.filter(x=>x!==i); el.classList.remove('checked'); }
+      updateP1Counter(); renderCB();
+    });
+    p1List.appendChild(el);
+  });
+  updateP1Counter();
+}
+
+function rebuildSituations(){
+  ['p2','p3','p4'].forEach(key=>{
+    const el = document.getElementById(key+'-situations');
+    el.innerHTML='';
+    SITUATIONS[currentLang][key].forEach((txt,i)=>{
+      const row=document.createElement('div');
+      const checked = situSelected[key].includes(i);
+      row.className='check-item'+(checked?' checked':'');
+      row.innerHTML=`<input type="checkbox" data-i="${i}" ${checked?'checked':''}><div class="body"><div class="title" style="font-weight:500;">${txt}</div></div>`;
+      const cb=row.querySelector('input');
+      row.addEventListener('click',(e)=>{
+        if(e.target.tagName!=='INPUT'){cb.checked=!cb.checked;}
+        if(cb.checked){ if(!situSelected[key].includes(i)) situSelected[key].push(i); row.classList.add('checked'); }
+        else { situSelected[key] = situSelected[key].filter(x=>x!==i); row.classList.remove('checked'); }
+        renderCB();
+      });
+      el.appendChild(row);
+    });
+  });
+}
+
+function rebuildTempoSeg(){
+  const c = document.getElementById('g-tempo-seg');
+  c.innerHTML='';
+  [1,2,3,4].forEach(v=>{
+    const b=document.createElement('button');
+    b.textContent=v+'h'; b.dataset.v=v;
+    if(v===tempoManual) b.classList.add('active');
+    b.addEventListener('click',()=>{
+      c.querySelectorAll('button').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active'); tempoManual=v; calcGestao();
+    });
+    c.appendChild(b);
+  });
+}
+function rebuildFracaoSeg(){
+  const c = document.getElementById('c-fracao-seg');
+  c.innerHTML='';
+  const vals=[1,0.5,0.25];
+  const labels = I18N[currentLang].t4.fracaoOpts;
+  vals.forEach((v,i)=>{
+    const b=document.createElement('button');
+    b.textContent=labels[i]; b.dataset.v=v;
+    if(v===fracaoTanque) b.classList.add('active');
+    b.addEventListener('click',()=>{
+      c.querySelectorAll('button').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active'); fracaoTanque=v; calcComb();
+    });
+    c.appendChild(b);
+  });
+}
+function rebuildTermSeg(){
+  const c = document.getElementById('term-seg');
+  c.innerHTML='';
+  const labels = I18N[currentLang].t5.termLabels;
+  [1,12,24,36].forEach(m=>{
+    const b=document.createElement('button');
+    b.textContent=labels[m]; b.dataset.m=m;
+    if(m===termMultiplier) b.classList.add('active');
+    b.addEventListener('click',()=>{
+      c.querySelectorAll('button').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active'); termMultiplier=m; calcProposta();
+    });
+    c.appendChild(b);
+  });
+}
+
+function rebuildModulesTier(containerId, keys, price){
+  const el = document.getElementById(containerId);
+  el.innerHTML='';
+  const names = MOD_NAMES[currentLang];
+  const prefix = ROWPREFIX[currentLang];
+  keys.forEach(key=>{
+    const row=document.createElement('div');
+    row.className='price-row';
+    const checked = !!selectedModules[key];
+    row.innerHTML=`<div class="info"><input type="checkbox" ${checked?'checked':''}><span class="name">${prefix}${names[key]}</span></div><span class="price">R$ ${price.toFixed(2).replace('.',',')} / ${perMonth()}</span>`;
+    const cb=row.querySelector('input');
+    cb.addEventListener('change',()=>{
+      selectedModules[key] = cb.checked;
+      calcProposta();
+    });
+    el.appendChild(row);
+  });
+}
+function rebuildModules(){
+  rebuildModulesTier('mod-89', MOD_KEYS.m89, 89);
+  rebuildModulesTier('mod-169', MOD_KEYS.m169, 169);
+  rebuildModulesTier('mod-299', MOD_KEYS.m299, 299);
+}
+
+function rebuildAI(){
+  const iaEl = document.getElementById('mod-ia');
+  iaEl.innerHTML='';
+  const L = I18N[currentLang].t5;
+  const noneRow = document.createElement('div');
+  noneRow.className='price-row included';
+  noneRow.innerHTML = `<div class="info"><input type="radio" name="ia" ${selectedAI===null?'checked':''}><span class="name">${L.iaNone}</span></div><span class="price">R$ 0,00 / ${perMonth()}</span>`;
+  noneRow.querySelector('input').addEventListener('change',()=>{selectedAI=null; calcProposta();});
+  iaEl.appendChild(noneRow);
+  AI_CREDITS.forEach(pkg=>{
+    const row=document.createElement('div');
+    row.className='price-row';
+    row.innerHTML=`<div class="info"><input type="radio" name="ia" ${selectedAI===pkg.key?'checked':''}><span class="name">${L.iaPrefix}${pkg.name}</span></div><span class="price">R$ ${pkg.price.toFixed(2).replace('.',',')} / ${perMonth()}</span>`;
+    row.querySelector('input').addEventListener('change',()=>{selectedAI=pkg.key; calcProposta();});
+    iaEl.appendChild(row);
+  });
+}
+
+function rebuildWA(){
+  const sel = document.getElementById('wa-select');
+  const prevIdx = waIdx;
+  sel.innerHTML='';
+  const labels = I18N[currentLang].t5.waOptions;
+  WA_PACKAGES.forEach((pkg,i)=>{
+    const opt=document.createElement('option');
+    opt.value=i;
+    opt.textContent = i===0 ? labels[0] : (labels[i]+' — R$ '+pkg.price.toFixed(2).replace('.',',')+' / '+perMonth());
+    sel.appendChild(opt);
+  });
+  sel.value = prevIdx;
+}
+
+function calcGestao(){
+  const L = I18N[currentLang].t2;
+  const custo = parseFloat(document.getElementById('g-custo').value)||0;
+  const horas = parseFloat(document.getElementById('g-horas').value)||1;
+  const dias = parseFloat(document.getElementById('g-dias').value)||1;
+  const valorHora = custo/dias/horas;
+  const total = valorHora * tempoManual * dias;
+  document.getElementById('g-vh').textContent = fmtCur(valorHora)+'/h';
+  document.getElementById('g-formula').textContent = tempoManual+'h × '+fmtCur(valorHora)+' × '+dias;
+  document.getElementById('g-total').textContent = fmtCur(total);
+  const pct = custo>0 ? (total/custo*100) : 0;
+  document.getElementById('g-pct').textContent = pct.toFixed(1)+L.pctSuffix;
+  document.getElementById('g-ano').textContent = L.anoPrefix+fmtCur(total*12);
+  window.gestaoTotal = total;
+  renderCB();
+}
+['g-custo','g-horas','g-dias'].forEach(id=>document.getElementById(id).addEventListener('input',calcGestao));
+
+function calcAtend(){
+  const L = I18N[currentLang].t3;
+  const equipes = parseFloat(document.getElementById('a-equipes').value)||0;
+  const ticket = parseFloat(document.getElementById('a-ticket').value)||0;
+  const semanas = parseFloat(document.getElementById('a-semanas').value)||0;
+  const total = equipes*ticket*semanas;
+  document.getElementById('a-sub').textContent = fmtCur(equipes*ticket)+'/sem';
+  document.getElementById('a-formula').textContent = equipes+' × '+fmtCur(ticket)+' × '+semanas;
+  document.getElementById('a-total').textContent = fmtCur(total);
+  document.getElementById('a-ano').textContent = L.anoPrefix+fmtCur(total*12);
+  window.atendTotal = total;
+  renderCB();
+}
+['a-equipes','a-ticket','a-semanas'].forEach(id=>document.getElementById(id).addEventListener('input',calcAtend));
+
+function calcComb(){
+  const L = I18N[currentLang].t4;
+  const viaturas = parseFloat(document.getElementById('c-viaturas').value)||0;
+  const litro = parseFloat(document.getElementById('c-litro').value)||0;
+  const tanque = parseFloat(document.getElementById('c-tanque').value)||0;
+  const custoDia = viaturas*litro*tanque*fracaoTanque;
+  const total = custoDia*20*0.10;
+  document.getElementById('c-custodia').textContent = fmtCur(custoDia)+'/día';
+  document.getElementById('c-formula').textContent = fmtCur(custoDia)+' × 20 × 10%';
+  document.getElementById('c-total').textContent = fmtCur(total);
+  document.getElementById('c-ano').textContent = L.anoPrefix+fmtCur(total*12);
+  window.combTotal = total;
+  renderCB();
+}
+['c-viaturas','c-litro','c-tanque'].forEach(id=>document.getElementById(id).addEventListener('input',calcComb));
+
+document.getElementById('wa-select').addEventListener('change',function(){ waIdx=parseInt(this.value)||0; calcProposta(); });
+document.getElementById('impl-check').addEventListener('change',calcProposta);
+document.getElementById('lic-gestor-check').addEventListener('change',calcProposta);
+function changeLic(d){
+  licQty = Math.max(0, licQty+d);
+  document.getElementById('lic-colab-qty').textContent = licQty;
+  calcProposta();
+}
+
+function calcProposta(){
+  const L = I18N[currentLang].t5;
+  const gestorOn = document.getElementById('lic-gestor-check').checked;
+  const implOn = document.getElementById('impl-check').checked;
+  const waItem = WA_PACKAGES[waIdx];
+
+  const licColabTotal = licQty*89;
+  const licGestorTotal = gestorOn ? 169 : 0;
+  let modsTotal = 0;
+  MOD_KEYS.m89.forEach(k=>{ if(selectedModules[k]) modsTotal+=89; });
+  MOD_KEYS.m169.forEach(k=>{ if(selectedModules[k]) modsTotal+=169; });
+  MOD_KEYS.m299.forEach(k=>{ if(selectedModules[k]) modsTotal+=299; });
+  const aiPkg = AI_CREDITS.find(p=>p.key===selectedAI);
+  const iaTotal = aiPkg ? aiPkg.price : 0;
+  const waTotal = waItem.price;
+
+  const monthlyRecurring = licColabTotal+licGestorTotal+modsTotal+iaTotal+waTotal;
+  const termTotal = monthlyRecurring*termMultiplier;
+  const implTotal = implOn ? 899 : 0;
+  const grandTotalBRL = termTotal+implTotal;
+
+  document.getElementById('impl-price').textContent = fmtBRL(899)+' · '+L.implOnceSuffix;
+  document.getElementById('s-mensual-brl').textContent = fmtBRL(monthlyRecurring);
+  document.getElementById('s-term-label').textContent = tmpl(L.termPeriodTemplate, {term:L.termLabels[termMultiplier]});
+  document.getElementById('s-term-brl').textContent = fmtBRL(termTotal);
+  document.getElementById('s-impl-brl').textContent = fmtBRL(implTotal);
+  document.getElementById('s-total-brl').textContent = fmtBRL(grandTotalBRL);
+
+  const totalCur = brlToCur(grandTotalBRL);
+  document.getElementById('s-total-cur').textContent = fmtCur(totalCur);
+  document.getElementById('s-fx-pill').textContent = currentCurrency.code==='BRL' ? L.baseCurrencyLabel : ('1 '+currentCurrency.code+' = R$ '+currentCurrency.rate);
+
+  window.propostaMonthlyBRL = monthlyRecurring;
+  window.propostaTermBRL = termTotal;
+  window.propostaImplBRL = implTotal;
+  window.propostaGrandTotalBRL = grandTotalBRL;
+  window.propostaMonthlyInvestCur = brlToCur(monthlyRecurring);
+  window.licGestorOn = gestorOn;
+  window.licColabQty = licQty;
+  window.implOnGlobal = implOn;
+  window.modsSelectedGlobal = Object.assign({}, selectedModules);
+  window.aiSelectedGlobal = aiPkg||null;
+  window.waSelectedGlobal = waItem;
+  window.waIdxGlobal = waIdx;
+
+  renderCB();
+  renderPrint();
+}
+
+const captureSlider = document.getElementById('cb-captura');
+captureSlider.addEventListener('input', renderCB);
+
+function renderCB(){
+  const L = I18N[currentLang].t6;
+  const gestao = window.gestaoTotal||0;
+  const atend = window.atendTotal||0;
+  const comb = window.combTotal||0;
+  const potencial = gestao+atend+comb;
+  const capturaPct = parseFloat(captureSlider.value)||100;
+  const gerado = potencial*capturaPct/100;
+  const invest = window.propostaMonthlyInvestCur||0;
+
+  document.getElementById('cb-captura-val').textContent = capturaPct+'%';
+  document.getElementById('cb-captura-calc').textContent = tmpl(L.capturaCalcTemplate,{potencial:fmtCur(potencial),pct:capturaPct,gerado:fmtCur(gerado)});
+  document.getElementById('cb-gerado').textContent = fmtCur(gerado);
+  document.getElementById('cb-invest').textContent = fmtCur(invest);
+
+  const mult = invest>0 ? gerado/invest : 0;
+  document.getElementById('cb-mult').textContent = mult.toFixed(1)+'×';
+  document.getElementById('cb-mult-desc').textContent = tmpl(L.multDescTemplate,{sym:currentCurrency.symbol, val:fmtCur(mult)});
+
+  const maxVal = Math.max(gestao,atend,comb,1);
+  document.getElementById('cb-val-g').textContent = fmtCur(gestao);
+  document.getElementById('cb-val-a').textContent = fmtCur(atend);
+  document.getElementById('cb-val-c').textContent = fmtCur(comb);
+  document.getElementById('cb-bar-g').style.width = (gestao/maxVal*100)+'%';
+  document.getElementById('cb-bar-a').style.width = (atend/maxVal*100)+'%';
+  document.getElementById('cb-bar-c').style.width = (comb/maxVal*100)+'%';
+
+  document.getElementById('cb-ano-gerado').textContent = fmtCur0(gerado*12);
+  document.getElementById('cb-ano-invest').textContent = fmtCur0(invest*12);
+
+  const primaryEl = document.getElementById('cb-primary');
+  primaryEl.innerHTML='';
+  if(p1Selected.length===0){
+    primaryEl.innerHTML='<div class="empty-note">'+L.emptyProblems+'</div>';
+  } else {
+    p1Selected.forEach(i=>{
+      const d=document.createElement('div'); d.className='cb-item';
+      d.innerHTML=`<span class="dot"></span><span>${PROBLEMS[currentLang][i].t}</span>`;
+      primaryEl.appendChild(d);
+    });
+  }
+
+  const secondaryEl = document.getElementById('cb-secondary');
+  secondaryEl.innerHTML='';
+  let secItems=[];
+  ['p2','p3','p4'].forEach(key=>{
+    situSelected[key].forEach(i=> secItems.push(SITUATIONS[currentLang][key][i]));
+  });
+  if(secItems.length===0){
+    secondaryEl.innerHTML='<div class="empty-note">'+L.emptySituations+'</div>';
+  } else {
+    secItems.forEach(txt=>{
+      const d=document.createElement('div'); d.className='cb-item';
+      d.innerHTML=`<span class="dot" style="background:var(--orange);"></span><span>${txt}</span>`;
+      secondaryEl.appendChild(d);
+    });
+  }
+}
+
+function renderPrint(){
+  const L5 = I18N[currentLang].t5, L7 = I18N[currentLang].t7;
+  const names = MOD_NAMES[currentLang];
+  const prefix = ROWPREFIX[currentLang];
+  const itemsBody = document.getElementById('print-items');
+  itemsBody.innerHTML='';
+  const rows = [];
+  if(window.licGestorOn) rows.push([L5.licGestorName,1,169]);
+  if(window.licColabQty>0) rows.push([L5.licColabName,window.licColabQty,89*window.licColabQty]);
+  Object.entries(window.modsSelectedGlobal||{}).forEach(([key,on])=>{
+    if(on){
+      const price = MOD_KEYS.m89.includes(key)?89:(MOD_KEYS.m169.includes(key)?169:299);
+      rows.push([prefix+names[key],1,price]);
+    }
+  });
+  if(window.aiSelectedGlobal) rows.push([L5.iaPrefix+window.aiSelectedGlobal.name,1,window.aiSelectedGlobal.price]);
+  if(window.waSelectedGlobal && window.waSelectedGlobal.price>0){
+    const waLabel = L5.waOptions[window.waIdxGlobal];
+    rows.push(['WhatsApp — '+waLabel,1,window.waSelectedGlobal.price]);
+  }
+  if(window.implOnGlobal) rows.push([L5.implName+' ('+L5.implOnceSuffix+')',1,899]);
+  rows.forEach(([n,q,v])=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${n}</td><td>${q}</td><td>R$ ${v.toFixed(2).replace('.',',')}</td>`;
+    itemsBody.appendChild(tr);
+  });
+
+  document.getElementById('pr-subtotal-brl').textContent = fmtBRL(window.propostaMonthlyBRL||0);
+  document.getElementById('pr-term-label').textContent = tmpl(L5.termPeriodTemplate,{term:L5.termLabels[termMultiplier]});
+  document.getElementById('pr-term-brl').textContent = fmtBRL((window.propostaTermBRL||0)+(window.propostaImplBRL||0));
+  document.getElementById('pr-total-cur').textContent = fmtCur(brlToCur(window.propostaGrandTotalBRL||0));
+  document.getElementById('pr-fx-note').textContent = currentCurrency.code==='BRL' ? L7.fxNoteBase : tmpl(L7.fxNoteTemplate,{code:currentCurrency.code, rate:currentCurrency.rate});
+
+  const gestao = window.gestaoTotal||0, atend=window.atendTotal||0, comb=window.combTotal||0;
+  const potencial = gestao+atend+comb;
+  const capturaPct = parseFloat(captureSlider.value)||100;
+  const gerado = potencial*capturaPct/100;
+  const invest = window.propostaMonthlyInvestCur||0;
+  document.getElementById('pr-gerado').textContent = fmtCur0(gerado);
+  document.getElementById('pr-invest').textContent = fmtCur0(invest);
+  document.getElementById('pr-diff').textContent = tmpl(L7.diffTemplate,{diff:fmtCur(gerado-invest)});
+  const mult = invest>0 ? gerado/invest : 0;
+  document.getElementById('pr-mult').textContent = tmpl(I18N[currentLang].t6.multDescTemplate,{sym:currentCurrency.symbol, val:fmtCur(mult)});
+}
+
+function recalcAll(){
+  calcGestao(); calcAtend(); calcComb(); calcProposta();
+}
+
+function applyLang(lang){
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  const L = I18N[lang];
+
+  document.getElementById('hdr-eyebrow').textContent = L.eyebrow;
+  document.getElementById('hdr-title').textContent = L.title;
+  document.getElementById('hdr-desc').textContent = L.headerDesc;
+  document.getElementById('cur-label').textContent = L.curLabel;
+  document.getElementById('currency-note').innerHTML = L.currencyNote;
+
+  document.getElementById('t1-title').textContent = L.t1.title;
+  document.getElementById('t1-sub').textContent = L.t1.sub;
+
+  document.getElementById('t2-title').textContent = L.t2.title;
+  document.getElementById('t2-sub').textContent = L.t2.sub;
+  document.getElementById('t2-quote').textContent = L.t2.quote;
+  document.getElementById('t2-situq').textContent = L.t2.situq;
+  document.getElementById('g-custo-label').innerHTML = L.t2.custoLabel+' <span class="hint">'+L.t2.custoHint+'</span>';
+  document.getElementById('g-horas-label').textContent = L.t2.horasLabel;
+  document.getElementById('g-horas-unit').textContent = L.t2.horasUnit;
+  document.getElementById('g-dias-label').textContent = L.t2.diasLabel;
+  document.getElementById('g-dias-unit').textContent = L.t2.diasUnit;
+  document.getElementById('g-tempo-label').textContent = L.t2.tempoLabel;
+  document.getElementById('g-result-label').textContent = L.t2.resultLabel;
+  document.getElementById('g-vh-label').textContent = L.t2.vhLabel;
+  document.getElementById('g-formula-label').textContent = L.t2.formulaLabel;
+  document.getElementById('g-cap-label').textContent = L.t2.capLabel;
+  document.getElementById('t2-agree').textContent = L.t2.agree;
+
+  document.getElementById('t3-title').textContent = L.t3.title;
+  document.getElementById('t3-sub').textContent = L.t3.sub;
+  document.getElementById('t3-quote').textContent = L.t3.quote;
+  document.getElementById('t3-situq').textContent = L.t3.situq;
+  document.getElementById('a-equipes-label').textContent = L.t3.equipesLabel;
+  document.getElementById('a-equipes-unit').textContent = L.t3.equipesUnit;
+  document.getElementById('a-ticket-label').textContent = L.t3.ticketLabel;
+  document.getElementById('a-semanas-label').textContent = L.t3.semanasLabel;
+  document.getElementById('a-semanas-unit').textContent = L.t3.semanasUnit;
+  document.getElementById('a-result-label').textContent = L.t3.resultLabel;
+  document.getElementById('a-sub-label').textContent = L.t3.subLabel;
+  document.getElementById('a-formula-label').textContent = L.t3.formulaLabel;
+  document.getElementById('a-cap-label').textContent = L.t3.capLabel;
+  document.getElementById('t3-agree').textContent = L.t3.agree;
+
+  document.getElementById('t4-title').textContent = L.t4.title;
+  document.getElementById('t4-sub').textContent = L.t4.sub;
+  document.getElementById('t4-quote').textContent = L.t4.quote;
+  document.getElementById('t4-situq').textContent = L.t4.situq;
+  document.getElementById('c-viaturas-label').textContent = L.t4.viaturasLabel;
+  document.getElementById('c-viaturas-unit').textContent = L.t4.viaturasUnit;
+  document.getElementById('c-litro-label').textContent = L.t4.litroLabel;
+  document.getElementById('c-tanque-label').textContent = L.t4.tanqueLabel;
+  document.getElementById('c-tanque-unit').textContent = L.t4.tanqueUnit;
+  document.getElementById('c-fracao-label').textContent = L.t4.fracaoLabel;
+  document.getElementById('c-result-label').textContent = L.t4.resultLabel;
+  document.getElementById('c-custodia-label').textContent = L.t4.custodiaLabel;
+  document.getElementById('c-formula-label').textContent = L.t4.formulaLabel;
+  document.getElementById('c-cap-label').textContent = L.t4.capLabel;
+  document.getElementById('c-refbox').innerHTML = '<b>'+L.t4.refboxTitle+'</b> '+L.t4.refboxText;
+  document.getElementById('t4-agree').textContent = L.t4.agree;
+
+  document.getElementById('t5-title').textContent = L.t5.title;
+  document.getElementById('t5-sub').textContent = L.t5.sub;
+  document.getElementById('t5-term-title').textContent = L.t5.termTitle;
+  document.getElementById('t5-impl-title').textContent = L.t5.implTitle;
+  document.getElementById('impl-name').textContent = L.t5.implName;
+  document.getElementById('t5-lic-title').textContent = L.t5.licTitle;
+  document.getElementById('lic-colab-name').textContent = L.t5.licColabName;
+  document.getElementById('lic-colab-note').textContent = 'R$ 89,00 '+L.t5.licColabNote;
+  document.getElementById('lic-gestor-name').textContent = L.t5.licGestorName;
+  document.getElementById('lic-gestor-price').textContent = 'R$ 169,00 / '+perMonth();
+  document.getElementById('t5-mod89-title').textContent = L.t5.mod89Title+'R$ 89,00 / '+perMonth();
+  document.getElementById('t5-mod169-title').textContent = L.t5.mod169Title+'R$ 169,00 / '+perMonth();
+  document.getElementById('t5-mod299-title').textContent = L.t5.mod299Title+'R$ 299,00 / '+perMonth();
+  document.getElementById('t5-ia-title').textContent = L.t5.iaTitle;
+  document.getElementById('t5-comm-title').textContent = L.t5.commTitle;
+  document.getElementById('t5-wa-label').textContent = L.t5.waLabel;
+  document.getElementById('t5-resumo-title').textContent = L.t5.resumoTitle;
+  document.getElementById('s-mensual-label').textContent = L.t5.mensualLabel;
+  document.getElementById('s-impl-label').textContent = L.t5.implLabel;
+  document.getElementById('s-total-label').textContent = L.t5.totalLabel;
+  document.getElementById('s-totalcur-label').textContent = L.t5.totalCurLabel;
+
+  document.getElementById('t6-title').textContent = L.t6.title;
+  document.getElementById('t6-sub').textContent = L.t6.sub;
+  document.getElementById('t6-primary-title').textContent = L.t6.primaryTitle;
+  document.getElementById('t6-secondary-title').textContent = L.t6.secondaryTitle;
+  document.getElementById('t6-captura-desc').textContent = L.t6.capturaDesc;
+  document.getElementById('t6-gerado-label').textContent = L.t6.geradoLabel;
+  document.getElementById('t6-gerado-sub').textContent = L.t6.geradoSub;
+  document.getElementById('t6-invest-label').textContent = L.t6.investLabel;
+  document.getElementById('t6-invest-sub').textContent = L.t6.investSub;
+  document.getElementById('t6-detalle-title').textContent = L.t6.detalleTitle;
+  document.getElementById('t6-bd-g').textContent = L.t6.bdG;
+  document.getElementById('t6-bd-a').textContent = L.t6.bdA;
+  document.getElementById('t6-bd-c').textContent = L.t6.bdC;
+  document.getElementById('t6-ano-gerado-label').textContent = L.t6.anoGeradoLabel;
+  document.getElementById('t6-ano-invest-label').textContent = L.t6.anoInvestLabel;
+  document.getElementById('t6-closetip').textContent = L.t6.closetip;
+
+  document.getElementById('t7-title').textContent = L.t7.title;
+  document.getElementById('t7-sub').textContent = L.t7.sub;
+  document.getElementById('t7-printbtn').textContent = L.t7.printbtn;
+  document.getElementById('t7-doctitle').textContent = L.t7.doctitle;
+  document.getElementById('t7-th-item').textContent = L.t7.thItem;
+  document.getElementById('t7-th-qty').textContent = L.t7.thQty;
+  document.getElementById('t7-th-val').textContent = L.t7.thVal;
+  document.getElementById('pr-subtotal-label').textContent = L.t7.subtotalLabel;
+  document.getElementById('pr-totalcur-label').textContent = L.t7.totalCurLabel;
+  document.getElementById('t7-representa-title').textContent = L.t7.representaTitle;
+  document.getElementById('pr-gerado-label').textContent = L.t7.geradoLabel;
+  document.getElementById('pr-invest-label').textContent = L.t7.investLabel;
+
+  document.querySelectorAll('.lang-switch button').forEach(b=>b.classList.toggle('active', b.dataset.lang===lang));
+
+  rebuildCurrencySelect();
+  updateRateUI();
+  rebuildStepper();
+  rebuildProblems();
+  rebuildSituations();
+  rebuildTempoSeg();
+  rebuildFracaoSeg();
+  rebuildTermSeg();
+  rebuildModules();
+  rebuildAI();
+  rebuildWA();
+  recalcAll();
+}
+
+document.querySelectorAll('.lang-switch button').forEach(b=>{
+  b.addEventListener('click',()=>applyLang(b.dataset.lang));
+});
+
+applyLang('pt');
+</script>
+</body>
+</html>
